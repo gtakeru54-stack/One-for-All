@@ -1,76 +1,125 @@
+
 <svg xmlns="http://www.w3.org/2000/svg"
+     width="512"
+     height="512"
      viewBox="0 0 512 512">
 
   <defs>
-    <radialGradient id="bg">
-      <stop offset="0%" stop-color="#172e50"/>
-      <stop offset="100%" stop-color="#070d1c"/>
-    </radialGradient>
-
-    <linearGradient id="star" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="50%" stop-color="#8be8ff"/>
-      <stop offset="100%" stop-color="#7295ff"/>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111d3d"/>
+      <stop offset="55%" stop-color="#090f25"/>
+      <stop offset="100%" stop-color="#050816"/>
     </linearGradient>
 
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="12"/>
+    <linearGradient id="planet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b5d9ff"/>
+      <stop offset="45%" stop-color="#718cff"/>
+      <stop offset="100%" stop-color="#7554d9"/>
+    </linearGradient>
+
+    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8cecff"/>
+      <stop offset="100%" stop-color="#8c85ff"/>
+    </linearGradient>
+
+    <radialGradient id="glow">
+      <stop offset="0%" stop-color="#779aff" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#779aff" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
     </filter>
+
+    <clipPath id="rounded">
+      <rect width="512" height="512" rx="112"/>
+    </clipPath>
   </defs>
 
-  <rect width="512" height="512" rx="112"
-        fill="url(#bg)"/>
+  <g clip-path="url(#rounded)">
+    <rect width="512" height="512" fill="url(#background)"/>
 
-  <circle cx="256" cy="235" r="135"
+    <circle cx="256" cy="256" r="205" fill="url(#glow)"/>
+
+    <!-- Stars -->
+    <g fill="#d9edff">
+      <circle cx="93" cy="117" r="3"/>
+      <circle cx="395" cy="102" r="3"/>
+      <circle cx="420" cy="316" r="2.5"/>
+      <circle cx="111" cy="365" r="2.5"/>
+      <circle cx="181" cy="75" r="2"/>
+      <circle cx="337" cy="420" r="2"/>
+      <circle cx=" seventy" cy="250" r="2"/>
+    </g>
+
+    <!-- Main planet glow -->
+    <circle cx="256" cy="246" r="118"
+            fill="#778cff" opacity=".13"
+            filter="url(#softGlow)"/>
+
+    <!-- Planet -->
+    <circle cx="256" cy="246" r="91"
+            fill="url(#planet)"/>
+
+    <path d="M190 218
+             C215 181 268 166 313 190
+             C349 210 365 249 347 286
+             C324 327 272 344 228 322
+             C188 303 168 258 190 218Z"
+          fill="#a9caff" opacity=".22"/>
+
+    <path d="M179 247
+             C214 266 279 278 336 247"
           fill="none"
-          stroke="#6fcfff"
+          stroke="#d7e8ff"
+          stroke-width="5"
+          opacity=".28"/>
+
+    <!-- Orbit -->
+    <ellipse cx="256" cy="256" rx="173" ry="66"
+             transform="rotate(-28 256 256)"
+             fill="none"
+             stroke="url(#orbit)"
+             stroke-width="8"
+             opacity=".95"/>
+
+    <!-- Orbit highlight -->
+    <path d="M104 305
+             C150 360 292 374 389 288"
+          fill="none"
+          stroke="#8cecff"
           stroke-width="3"
-          opacity="0.25"
-          transform="rotate(-28 256 235)"/>
+          stroke-linecap="round"
+          opacity=".65"/>
 
-  <ellipse cx="256" cy="235"
-           rx="185" ry="85"
-           fill="none"
-           stroke="#7b9fff"
-           stroke-width="3"
-           opacity="0.55"
-           transform="rotate(-28 256 235)"/>
+    <!-- Satellite -->
+    <circle cx="405" cy="171" r="13"
+            fill="#a5f2ff"
+            filter="url(#softGlow)"/>
 
-  <circle cx="390" cy="150" r="12"
-          fill="#8be8ff"/>
+    <circle cx="405" cy="171" r="6"
+            fill="#ffffff"/>
 
-  <circle cx="390" cy="150" r="25"
-          fill="#8be8ff"
-          opacity="0.35"
-          filter="url(#glow)"/>
+    <!-- Small star -->
+    <path d="M113 175 L119 190 L134 196 L119 202 L113 217 L107 202 L92 196 L107 190 Z"
+          fill="#d8edff"/>
 
-  <circle cx="128" cy="300" r="8"
-          fill="#a5baff"/>
+    <!-- ALGOL lettering -->
+    <text x="256" y="438"
+          text-anchor="middle"
+          font-family="Arial, sans-serif"
+          font-size="43"
+          font-weight="700"
+          letter-spacing="9"
+          fill="#e7f3ff">ALGOL</text>
 
-  <circle cx="256" cy="235" r="75"
-          fill="#72cfff"
-          opacity="0.25"
-          filter="url(#glow)"/>
-
-  <path d="M256 125
-           L281 210
-           L366 235
-           L281 260
-           L256 345
-           L231 260
-           L146 235
-           L231 210 Z"
-        fill="url(#star)"/>
-
-  <circle cx="256" cy="235" r="13"
-          fill="#ffffff"/>
-
-  <text x="256" y="435"
-        text-anchor="middle"
-        font-family="Arial, sans-serif"
-        font-size="43"
-        font-weight="700"
-        letter-spacing="10"
-        fill="#d9efff">ALGOL</text>
-
+    <path d="M172 458 H340"
+          stroke="#7adfff"
+          stroke-width="2"
+          opacity=".65"/>
+  </g>
 </svg>
