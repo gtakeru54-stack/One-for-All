@@ -479,10 +479,7 @@ function navigateTo(page) {
 
   closeMenu();
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+  // ページ切り替え時にスクロール位置を強制的に変更しない。
 
   if (page === "today") renderHome();
   if (page === "schedule") renderCalendar();
