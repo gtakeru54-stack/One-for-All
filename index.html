@@ -1,298 +1,1467 @@
+
 <!DOCTYPE html>
 <html lang="ja">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>One-for-All</title>
-    <meta name="description" content="学習予定と実績を管理するアプリ" />
-    <link rel="stylesheet" href="./css/style.css" />
-  </head>
-  <body>
-    <div class="app-shell">
-      <header class="topbar">
-        <button id="menuToggle" class="icon-button" type="button" aria-label="メニューを開く">☰</button>
-        <div class="topbar-title-wrap">
-          <p class="eyebrow">One-for-All</p>
-          <h1>学習管理</h1>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <meta name="theme-color" content="#070b19">
+  <meta name="description" content="ALGOL — 学習、時間、目標、未来をひとつにつなぐ個人向け管理アプリ">
+
+  <title>ALGOL</title>
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+
+  <script src="./js/app.js" defer></script>
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- ======================================
+         HEADER
+    ======================================= -->
+
+    <header class="topbar">
+
+      <button
+        class="icon-button"
+        id="menu-open"
+        type="button"
+        aria-label="メニューを開く">
+        ☰
+      </button>
+
+      <button
+        class="icon-button"
+        id="home-button"
+        type="button"
+        aria-label="ホームへ戻る">
+        ⌂
+      </button>
+
+      <div class="topbar-title-wrap">
+        <p class="eyebrow">YOUR PERSONAL UNIVERSE</p>
+        <h1>ALGOL</h1>
+      </div>
+
+      <div class="topbar-right">
+        <span class="badge" id="current-date-label">TODAY</span>
+      </div>
+
+    </header>
+
+
+    <!-- ======================================
+         SIDE MENU
+    ======================================= -->
+
+    <div class="menu-backdrop" id="menu-backdrop" hidden></div>
+
+    <aside class="side-menu" id="side-menu">
+
+      <div class="side-menu-header">
+        <div>
+          <p class="eyebrow">ALGOL SYSTEM</p>
+          <h2>Navigation</h2>
         </div>
-      </header>
 
-      <aside id="sideMenu" class="side-menu" aria-label="メニュー" aria-hidden="true">
-        <div class="side-menu-header">
-          <h2>メニュー</h2>
-          <button id="menuClose" class="icon-button" type="button" aria-label="閉じる">✕</button>
+        <button
+          class="icon-button"
+          id="menu-close"
+          type="button"
+          aria-label="メニューを閉じる">
+          ×
+        </button>
+      </div>
+
+      <nav class="side-nav">
+
+        <button class="side-nav-item active" data-page="today" type="button">
+          ◈　Home
+        </button>
+
+        <button class="side-nav-item" data-page="schedule" type="button">
+          ◷　Schedule
+        </button>
+
+        <button class="side-nav-item" data-page="study" type="button">
+          ✦　Study
+        </button>
+
+        <button class="side-nav-item" data-page="statistics" type="button">
+          ◉　Statistics
+        </button>
+
+        <button class="side-nav-item" data-page="goals" type="button">
+          ◎　Goal Map
+        </button>
+
+        <button class="side-nav-item" data-page="countdown" type="button">
+          ◷　Countdown
+        </button>
+
+        <button class="side-nav-item" data-page="review" type="button">
+          ✧　Review
+        </button>
+
+        <button class="side-nav-item" data-page="settings" type="button">
+          ⚙　Settings
+        </button>
+
+      </nav>
+
+      <div class="side-menu-footer">
+        <p class="eyebrow">PERSONAL MANAGEMENT SYSTEM</p>
+        <p>ALGOL / VERSION 1.0</p>
+      </div>
+
+    </aside>
+
+
+    <!-- ======================================
+         MAIN CONTENT
+    ======================================= -->
+
+    <main class="content">
+
+
+      <!-- ====================================
+           HOME
+      ===================================== -->
+
+      <section class="page active" id="page-today" data-page="today">
+
+        <div class="panel home-hero">
+
+          <div class="hero-content">
+            <p class="eyebrow">WELCOME TO YOUR UNIVERSE</p>
+            <h2>今日も一歩、未来へ。</h2>
+            <p class="muted-text">
+              日々の積み重ねを、未来の目標につなげよう。
+            </p>
+          </div>
+
+          <div class="hero-decoration" aria-hidden="true">
+            <span class="hero-planet"></span>
+            <span class="hero-orbit"></span>
+          </div>
+
         </div>
 
-        <nav class="side-nav" aria-label="主要メニュー">
-          <button class="side-nav-item active" type="button" data-page="today">今日</button>
-          <button class="side-nav-item" type="button" data-page="schedule">日程</button>
-          <button class="side-nav-item" type="button" data-page="timer">勉強タイマー</button>
-          <button class="side-nav-item" type="button" data-page="records">記録</button>
-          <button class="side-nav-item" type="button" data-page="goals">目標</button>
-          <button class="side-nav-item" type="button" data-page="rocket">ロケット</button>
-          <button class="side-nav-item" type="button" data-page="review">振り返り</button>
-          <button class="side-nav-item" type="button" data-page="settings">設定</button>
-        </nav>
-      </aside>
 
-      <div id="menuBackdrop" class="menu-backdrop" hidden></div>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">DAILY OVERVIEW</p>
+            <h2>Today's Overview</h2>
+          </div>
+          <span class="badge" id="today-weekday">TODAY</span>
+        </div>
 
-      <main class="content">
-        <section id="page-today" class="page active" data-page-section>
-          <div class="panel">
+
+        <div class="stats-grid">
+
+          <article class="stat-box">
+            <span>今日の勉強時間</span>
+            <strong id="today-study-time">0分</strong>
+          </article>
+
+          <article class="stat-box">
+            <span>今日の予定</span>
+            <strong id="today-plan-count">0件</strong>
+          </article>
+
+          <article class="stat-box">
+            <span>タスク達成</span>
+            <strong id="today-task-progress">0%</strong>
+          </article>
+
+        </div>
+
+
+        <div class="two-column">
+
+          <section class="panel">
+
             <div class="section-head">
-              <h2>今日</h2>
-            </div>
-            <div class="stats-grid">
-              <div class="stat-box">
-                <span>予定</span>
-                <strong id="todayPlanMinutes">0分</strong>
-              </div>
-              <div class="stat-box">
-                <span>実績</span>
-                <strong id="todayActualMinutes">0分</strong>
-              </div>
-              <div class="stat-box">
-                <span>達成率</span>
-                <strong id="todayProgressRate">0%</strong>
-              </div>
-            </div>
-            <p id="todayMessage" class="muted-text">今日の一歩を始めましょう。</p>
-          </div>
-
-          <div class="panel">
-            <h3>今日の予定</h3>
-            <ul id="todayPlanList" class="item-list"></ul>
-          </div>
-
-          <div class="panel">
-            <h3>今日の実績</h3>
-            <ul id="todayLogList" class="item-list"></ul>
-          </div>
-        </section>
-
-        <section id="page-schedule" class="page" data-page-section hidden>
-          <div class="panel calendar-panel">
-            <div class="calendar-toolbar">
-              <button id="prevMonth" class="icon-button" type="button" aria-label="前の月">‹</button>
-              <h2 id="monthLabel">2026年11月</h2>
-              <button id="nextMonth" class="icon-button" type="button" aria-label="次の月">›</button>
-            </div>
-
-            <div class="weekday-row">
-              <span class="weekday sun">日</span>
-              <span class="weekday">月</span>
-              <span class="weekday">火</span>
-              <span class="weekday">水</span>
-              <span class="weekday">木</span>
-              <span class="weekday">金</span>
-              <span class="weekday sat">土</span>
-            </div>
-
-            <div id="calendarGrid" class="calendar-grid" aria-live="polite"></div>
-          </div>
-
-          <div class="panel">
-            <div class="section-head">
-              <h2 id="selectedDateLabel">2026-11-01</h2>
-              <span id="summaryBadge" class="badge">予定どおり</span>
-            </div>
-
-            <div class="stats-grid compact-grid">
-              <div class="stat-box">
-                <span>予定</span>
-                <strong id="plannedMinutes">0分</strong>
-              </div>
-              <div class="stat-box">
-                <span>実績</span>
-                <strong id="actualMinutes">0分</strong>
-              </div>
-              <div class="stat-box">
-                <span>達成率</span>
-                <strong id="progressRate">0%</strong>
-              </div>
-            </div>
-
-            <p id="reflectionText" class="muted-text">予定と実績を比べて振り返りましょう。</p>
-          </div>
-
-          <div class="two-column">
-            <div class="panel">
-              <h3>予定を追加</h3>
-              <form id="planForm">
-                <label>
-                  <span>タイトル</span>
-                  <input id="planTitle" name="title" type="text" placeholder="例: 英文法を3問解く" required />
-                </label>
-
-                <label>
-                  <span>日付</span>
-                  <input id="planDate" name="date" type="date" required />
-                </label>
-
-                <div class="two-small">
-                  <label>
-                    <span>開始</span>
-                    <input id="planStart" name="start" type="time" />
-                  </label>
-                  <label>
-                    <span>終了</span>
-                    <input id="planEnd" name="end" type="time" />
-                  </label>
-                </div>
-
-                <label>
-                  <span>予定時間（分）</span>
-                  <input id="planMinutes" name="minutes" type="number" min="1" step="5" placeholder="30" required />
-                </label>
-
-                <label>
-                  <span>カテゴリ</span>
-                  <select id="planCategory" name="category">
-                    <option value="勉強">勉強</option>
-                    <option value="学校">学校</option>
-                    <option value="部活">部活</option>
-                    <option value="私用">私用</option>
-                    <option value="休息">休息</option>
-                  </select>
-                </label>
-
-                <label>
-                  <span>メモ</span>
-                  <textarea id="planMemo" name="memo" rows="3" placeholder="メモ"></textarea>
-                </label>
-
-                <button class="primary-button" type="submit">予定を保存</button>
-              </form>
-            </div>
-
-            <div class="panel">
-              <h3>実績を記録</h3>
-              <form id="logForm">
-                <label>
-                  <span>日付</span>
-                  <input id="logDate" name="date" type="date" required />
-                </label>
-
-                <label>
-                  <span>やったこと</span>
-                  <input id="logTitle" name="title" type="text" placeholder="例: プログラミングの復習" required />
-                </label>
-
-                <label>
-                  <span>実際の時間（分）</span>
-                  <input id="logMinutes" name="minutes" type="number" min="1" step="5" placeholder="45" required />
-                </label>
-
-                <label>
-                  <span>感想・メモ</span>
-                  <textarea id="logMemo" name="memo" rows="4" placeholder="どうだった？"></textarea>
-                </label>
-
-                <button class="primary-button" type="submit">実績を保存</button>
-              </form>
-            </div>
-          </div>
-
-          <div class="two-column">
-            <div class="panel">
-              <h3>この日の予定</h3>
-              <ul id="planList" class="item-list"></ul>
-            </div>
-
-            <div class="panel">
-              <h3>この日の実績</h3>
-              <ul id="logList" class="item-list"></ul>
-            </div>
-          </div>
-        </section>
-
-        <section id="page-timer" class="page" data-page-section hidden>
-          <div class="panel">
-            <h2>勉強タイマー</h2>
-            <div class="timer-display" id="timerDisplay">00:00:00</div>
-            <p id="timerStatus" class="muted-text">停止中</p>
-            <div class="button-row">
-              <button class="primary-button" type="button" id="timerStart">開始</button>
-              <button class="secondary-button" type="button" id="timerPause">一時停止</button>
-              <button class="secondary-button" type="button" id="timerReset">リセット</button>
-            </div>
-          </div>
-        </section>
-
-        <section id="page-records" class="page" data-page-section hidden>
-          <div class="panel">
-            <h2>記録</h2>
-            <div id="recordList" class="item-list"></div>
-          </div>
-        </section>
-
-        <section id="page-goals" class="page" data-page-section hidden>
-          <div class="panel">
-            <h2>目標</h2>
-            <div class="goal-ring" id="goalProgressRing"><span>75%</span></div>
-            <p class="muted-text">今週の目標達成率</p>
-            <ul id="goalList" class="item-list"></ul>
-          </div>
-        </section>
-
-        <section id="page-rocket" class="page" data-page-section hidden>
-          <div class="panel">
-            <h2>ロケット</h2>
-            <div class="rocket-panel">
-              <div class="rocket-emoji">🚀</div>
               <div>
-                <strong id="rocketLevelText">レベル 3</strong>
-                <p class="muted-text">次のレベルまであと 25%</p>
+                <p class="eyebrow">STUDY TARGET</p>
+                <h2>Today's Goal</h2>
               </div>
             </div>
+
+            <div class="goal-ring" id="today-goal-ring">
+              <span id="today-goal-percent">0%</span>
+            </div>
+
+            <p class="muted-text text-center" id="today-goal-description">
+              目標まであと60分
+            </p>
+
+          </section>
+
+
+          <section class="panel">
+
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">COUNTDOWN</p>
+                <h2>Next Event</h2>
+              </div>
+            </div>
+
+            <h3 id="home-countdown-title">イベント未設定</h3>
+
+            <div class="countdown-number" id="home-countdown-days">
+              -- DAYS
+            </div>
+
+            <p class="muted-text" id="home-countdown-date">
+              イベントを設定してください
+            </p>
+
+          </section>
+
+        </div>
+
+
+        <section class="panel">
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">SCHEDULE</p>
+              <h2>Today's Schedule</h2>
+            </div>
+
+            <button class="secondary-button" data-page="schedule" type="button">
+              すべて見る
+            </button>
+          </div>
+
+          <ul class="item-list" id="today-schedule-list">
+            <li class="empty-message">今日の予定はありません。</li>
+          </ul>
+
+        </section>
+
+
+        <section class="panel">
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">QUICK ACCESS</p>
+              <h2>Quick Start</h2>
+            </div>
+          </div>
+
+          <div class="quick-actions">
+
+            <button class="quick-action" data-page="study" type="button">
+              <span>✦</span>
+              <strong>勉強を始める</strong>
+            </button>
+
+            <button class="quick-action" data-page="schedule" type="button">
+              <span>◷</span>
+              <strong>予定を確認</strong>
+            </button>
+
+            <button class="quick-action" data-page="goals" type="button">
+              <span>◎</span>
+              <strong>目標を確認</strong>
+            </button>
+
+          </div>
+
+        </section>
+
+      </section>
+
+
+
+      <!-- ====================================
+           SCHEDULE
+      ===================================== -->
+
+      <section class="page" id="page-schedule" data-page="schedule">
+
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">TIME MANAGEMENT</p>
+            <h2>Schedule</h2>
+          </div>
+          <span class="badge">CALENDAR</span>
+        </div>
+
+
+        <section class="panel">
+
+          <div class="calendar-toolbar">
+
+            <button
+              class="icon-button"
+              id="calendar-prev"
+              type="button"
+              aria-label="前の月">
+              ‹
+            </button>
+
+            <h2 id="calendar-month-label">2026年11月</h2>
+
+            <button
+              class="icon-button"
+              id="calendar-next"
+              type="button"
+              aria-label="次の月">
+              ›
+            </button>
+
+          </div>
+
+          <div class="weekday-row">
+            <div class="weekday sun">日</div>
+            <div class="weekday">月</div>
+            <div class="weekday">火</div>
+            <div class="weekday">水</div>
+            <div class="weekday">木</div>
+            <div class="weekday">金</div>
+            <div class="weekday sat">土</div>
+          </div>
+
+          <div class="calendar-grid" id="calendar-grid">
+          </div>
+
+          <div class="calendar-legend">
+            <span>● 予定</span>
+            <span>● 実績</span>
+            <span>● 祝日</span>
+          </div>
+
+        </section>
+
+
+        <section class="panel">
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">SELECTED DATE</p>
+              <h2 id="selected-date-label">日付を選択してください</h2>
+            </div>
+          </div>
+
+          <div class="selected-date-content">
+
+            <h3>予定</h3>
+            <ul class="item-list" id="selected-date-plans">
+              <li class="empty-message">予定はありません。</li>
+            </ul>
+
+            <h3>実績</h3>
+            <ul class="item-list" id="selected-date-logs">
+              <li class="empty-message">実績はありません。</li>
+            </ul>
+
+          </div>
+
+        </section>
+
+
+        <section class="panel">
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">NEW SCHEDULE</p>
+              <h2>予定を追加</h2>
+            </div>
+          </div>
+
+          <form id="plan-form">
+
+            <label>
+              予定名
+              <input
+                type="text"
+                id="plan-title"
+                placeholder="例：数学の勉強"
+                maxlength="100"
+                required>
+            </label>
+
+            <div class="two-small">
+
+              <label>
+                日付
+                <input type="date" id="plan-date" required>
+              </label>
+
+              <label>
+                時刻
+                <input type="time" id="plan-time">
+              </label>
+
+            </div>
+
+            <div class="two-small">
+
+              <label>
+                カテゴリー
+                <select id="plan-category">
+                  <option value="study">勉強</option>
+                  <option value="school">学校</option>
+                  <option value="club">部活</option>
+                  <option value="private">プライベート</option>
+                  <option value="other">その他</option>
+                </select>
+              </label>
+
+              <label>
+                優先度
+                <select id="plan-priority">
+                  <option value="normal">通常</option>
+                  <option value="high">高</option>
+                  <option value="urgent">最優先</option>
+                </select>
+              </label>
+
+            </div>
+
+            <label>
+              メモ
+              <textarea
+                id="plan-note"
+                placeholder="予定の詳細など"></textarea>
+            </label>
+
+            <label class="setting-row">
+              <span>繰り返し</span>
+              <select id="plan-repeat">
+                <option value="none">なし</option>
+                <option value="daily">毎日</option>
+                <option value="weekly">毎週</option>
+                <option value="monthly">毎月</option>
+              </select>
+            </label>
+
+            <button class="primary-button" type="submit">
+              予定を保存
+            </button>
+
+          </form>
+
+        </section>
+
+
+        <section class="panel">
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">ACTUAL RECORD</p>
+              <h2>実績を記録</h2>
+            </div>
+          </div>
+
+          <form id="schedule-log-form">
+
+            <label>
+              内容
+              <input
+                type="text"
+                id="schedule-log-title"
+                placeholder="例：英単語の学習"
+                required>
+            </label>
+
+            <div class="two-small">
+
+              <label>
+                日付
+                <input type="date" id="schedule-log-date" required>
+              </label>
+
+              <label>
+                時間（分）
+                <input
+                  type="number"
+                  id="schedule-log-duration"
+                  min="1"
+                  max="1440"
+                  placeholder="60"
+                  required>
+              </label>
+
+            </div>
+
+            <label>
+              カテゴリー
+              <select id="schedule-log-category">
+                <option value="study">勉強</option>
+                <option value="school">学校</option>
+                <option value="club">部活</option>
+                <option value="private">プライベート</option>
+                <option value="other">その他</option>
+              </select>
+            </label>
+
+            <button class="primary-button" type="submit">
+              実績を保存
+            </button>
+
+          </form>
+
+        </section>
+
+      </section>
+
+
+
+      <!-- ====================================
+           STUDY
+      ===================================== -->
+
+      <section class="page" id="page-study" data-page="study">
+
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">FOCUS YOUR TIME</p>
+            <h2>Study</h2>
+          </div>
+          <span class="badge">FOCUS MODE</span>
+        </div>
+
+
+        <section class="panel">
+
+          <p class="eyebrow text-center">STUDY TIMER</p>
+
+          <div class="study-selection">
+
+            <label>
+              科目
+              <select id="study-subject">
+                <option value="">科目を選択</option>
+              </select>
+            </label>
+
+            <label>
+              学習項目
+              <select id="study-item">
+                <option value="">学習項目を選択</option>
+              </select>
+            </label>
+
+          </div>
+
+          <div class="timer-display" id="timer-display">
+            00:00:00
+          </div>
+
+          <p class="muted-text text-center" id="timer-status">
+            READY TO FOCUS
+          </p>
+
+          <div class="button-row timer-controls">
+
+            <button class="primary-button" id="timer-start" type="button">
+              START
+            </button>
+
+            <button class="secondary-button" id="timer-pause" type="button">
+              PAUSE
+            </button>
+
+            <button class="secondary-button" id="timer-reset" type="button">
+              RESET
+            </button>
+
+          </div>
+
+        </section>
+
+
+        <section class="panel">
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">MANUAL RECORD</p>
+              <h2>時間を手動で追加</h2>
+            </div>
+          </div>
+
+          <form id="manual-study-form">
+
+            <label>
+              科目
+              <select id="manual-study-subject" required>
+                <option value="">科目を選択</option>
+              </select>
+            </label>
+
+            <label>
+              学習項目
+              <select id="manual-study-item">
+                <option value="">学習項目を選択</option>
+              </select>
+            </label>
+
+            <div class="two-small">
+
+              <label>
+                日付
+                <input type="date" id="manual-study-date" required>
+              </label>
+
+              <label>
+                学習時間（分）
+                <input
+                  type="number"
+                  id="manual-study-duration"
+                  min="1"
+                  max="1440"
+                  placeholder="60"
+                  required>
+              </label>
+
+            </div>
+
+            <label>
+              メモ
+              <textarea
+                id="manual-study-note"
+                placeholder="学習内容など"></textarea>
+            </label>
+
+            <button class="primary-button" type="submit">
+              学習時間を追加
+            </button>
+
+          </form>
+
+        </section>
+
+
+        <section class="panel">
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">SUBJECT MANAGEMENT</p>
+              <h2>科目管理</h2>
+            </div>
+          </div>
+
+          <form id="subject-form">
+
+            <label>
+              科目名
+              <input
+                type="text"
+                id="subject-name"
+                placeholder="例：数学"
+                maxlength="40"
+                required>
+            </label>
+
+            <button class="secondary-button" type="submit">
+              科目を追加
+            </button>
+
+          </form>
+
+          <ul class="item-list" id="subject-list">
+            <li class="empty-message">科目がありません。</li>
+          </ul>
+
+        </section>
+
+
+        <section class="panel">
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">STUDY ITEM MANAGEMENT</p>
+              <h2>学習項目管理</h2>
+            </div>
+          </div>
+
+          <form id="study-item-form">
+
+            <label>
+              対象科目
+              <select id="study-item-subject" required>
+                <option value="">科目を選択</option>
+              </select>
+            </label>
+
+            <label>
+              学習項目名
+              <input
+                type="text"
+                id="study-item-name"
+                placeholder="例：二次関数"
+                maxlength="60"
+                required>
+            </label>
+
+            <button class="secondary-button" type="submit">
+              学習項目を追加
+            </button>
+
+          </form>
+
+          <ul class="item-list" id="study-item-list">
+            <li class="empty-message">学習項目がありません。</li>
+          </ul>
+
+        </section>
+
+      </section>
+
+
+
+      <!-- ====================================
+           STATISTICS
+      ===================================== -->
+
+      <section class="page" id="page-statistics" data-page="statistics">
+
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">ANALYZE YOUR PROGRESS</p>
+            <h2>Statistics</h2>
+          </div>
+          <span class="badge">DATA ANALYSIS</span>
+        </div>
+
+
+        <section class="panel">
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">STUDY TIME</p>
+              <h2>学習時間</h2>
+            </div>
+
+            <select id="statistics-period" aria-label="集計期間">
+              <option value="day">日</option>
+              <option value="week" selected>週</option>
+              <option value="month">月</option>
+            </select>
+
+          </div>
+
+          <div class="statistics-summary">
+
+            <div>
+              <span>合計時間</span>
+              <strong id="statistics-total">0時間</strong>
+            </div>
+
+            <div>
+              <span>平均時間</span>
+              <strong id="statistics-average">0分</strong>
+            </div>
+
+          </div>
+
+          <div class="chart-container" id="study-chart">
+            <div class="chart-placeholder">
+              学習記録がここに表示されます。
+            </div>
+          </div>
+
+        </section>
+
+
+        <section class="panel">
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">STUDY DISTRIBUTION</p>
+              <h2>学習時間の内訳</h2>
+            </div>
+          </div>
+
+          <div class="statistics-toggle">
+
+            <button
+              class="secondary-button active"
+              id="chart-mode-subject"
+              type="button">
+              科目別
+            </button>
+
+            <button
+              class="secondary-button"
+              id="chart-mode-item"
+              type="button">
+              項目別
+            </button>
+
+          </div>
+
+          <div class="chart-container" id="distribution-chart">
+            <div class="chart-placeholder">
+              学習時間の内訳がここに表示されます。
+            </div>
+          </div>
+
+          <ul class="item-list" id="distribution-list">
+            <li class="empty-message">学習記録がありません。</li>
+          </ul>
+
+        </section>
+
+
+        <section class="panel">
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">TARGET PROGRESS</p>
+              <h2>目標達成率</h2>
+            </div>
+          </div>
+
+          <div class="two-column">
+
+            <div class="stat-box">
+              <span>1日の目標</span>
+              <strong id="daily-target-progress">0%</strong>
+            </div>
+
+            <div class="stat-box">
+              <span>1週間の目標</span>
+              <strong id="weekly-target-progress">0%</strong>
+            </div>
+
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="statistics-progress-fill"></div>
+          </div>
+
+        </section>
+
+      </section>
+
+
+
+      <!-- ====================================
+           GOAL MAP
+      ===================================== -->
+
+      <section class="page" id="page-goals" data-page="goals">
+
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">BUILD YOUR FUTURE</p>
+            <h2>Goal Map</h2>
+          </div>
+          <span class="badge">MISSION SYSTEM</span>
+        </div>
+
+
+        <section class="panel goal-introduction">
+
+          <p class="eyebrow">YOUR FINAL DESTINATION</p>
+
+          <h2 id="goal-main-title">
+            最終目標を設定しよう
+          </h2>
+
+          <p class="muted-text">
+            小さな目標を積み重ね、最終目標へと進んでいこう。
+          </p>
+
+          <div class="goal-progress-overview">
+
             <div class="progress-track">
-              <div class="progress-fill" id="rocketProgress" style="width: 75%"></div>
+              <div class="progress-fill" id="goal-total-progress-fill"></div>
             </div>
+
+            <div class="section-head">
+              <span>全体の進捗</span>
+              <strong id="goal-total-progress">0%</strong>
+            </div>
+
           </div>
+
         </section>
 
-        <section id="page-review" class="page" data-page-section hidden>
-          <div class="panel">
-            <h2>振り返り</h2>
-            <div class="stats-grid review-grid">
-              <div class="stat-box">
-                <span>総予定</span>
-                <strong id="reviewPlanTotal">0分</strong>
-              </div>
-              <div class="stat-box">
-                <span>総実績</span>
-                <strong id="reviewLogTotal">0分</strong>
-              </div>
-              <div class="stat-box">
-                <span>達成率</span>
-                <strong id="reviewRate">0%</strong>
-              </div>
+
+        <section class="panel">
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">GOAL CONSTELLATION</p>
+              <h2>目標マップ</h2>
             </div>
-            <p id="reviewMessage" class="muted-text">まだまだ伸びます。</p>
+
+            <button class="primary-button" id="goal-add-button" type="button">
+              ＋ 目標追加
+            </button>
           </div>
+
+          <p class="muted-text">
+            ノードをドラッグして配置を変更できます。
+            ピンチ操作や拡大・縮小でマップを探索できます。
+          </p>
+
+          <div class="goal-map-toolbar">
+
+            <button class="secondary-button" id="goal-zoom-in" type="button">
+              ＋
+            </button>
+
+            <button class="secondary-button" id="goal-zoom-out" type="button">
+              −
+            </button>
+
+            <button class="secondary-button" id="goal-map-reset" type="button">
+              中央に戻す
+            </button>
+
+          </div>
+
+          <div class="goal-map-viewport" id="goal-map-viewport">
+
+            <div class="goal-map-canvas" id="goal-map-canvas">
+
+              <svg
+                class="goal-map-lines"
+                id="goal-map-lines"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true">
+              </svg>
+
+              <div class="goal-map-nodes" id="goal-map-nodes">
+              </div>
+
+            </div>
+
+          </div>
+
+          <p class="muted-text">
+            ※ 目標の追加・編集・削除や配置変更はJavaScriptで制御します。
+          </p>
+
         </section>
 
-        <section id="page-settings" class="page" data-page-section hidden>
-          <div class="panel">
-            <h2>設定</h2>
-            <div class="setting-list">
-              <label class="setting-row"><span>今日</span><input type="checkbox" data-bottom-item="today" checked /></label>
-              <label class="setting-row"><span>日程</span><input type="checkbox" data-bottom-item="schedule" checked /></label>
-              <label class="setting-row"><span>勉強タイマー</span><input type="checkbox" data-bottom-item="timer" checked /></label>
-              <label class="setting-row"><span>記録</span><input type="checkbox" data-bottom-item="records" checked /></label>
-              <label class="setting-row"><span>目標</span><input type="checkbox" data-bottom-item="goals" /></label>
-              <label class="setting-row"><span>ロケット</span><input type="checkbox" data-bottom-item="rocket" /></label>
-              <label class="setting-row"><span>振り返り</span><input type="checkbox" data-bottom-item="review" checked /></label>
-              <label class="setting-row"><span>設定</span><input type="checkbox" data-bottom-item="settings" checked /></label>
+
+        <section class="panel">
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">SELECTED MISSION</p>
+              <h2>目標の詳細</h2>
             </div>
           </div>
+
+          <div id="goal-detail">
+
+            <p class="empty-message">
+              マップから目標を選択してください。
+            </p>
+
+          </div>
+
         </section>
-      </main>
 
-      <nav id="bottomNav" class="bottom-nav" aria-label="下部メニュー"></nav>
-    </div>
 
-    <script src="./js/app.js" defer></script>
-  </body>
+        <section class="panel">
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">MISSION EDITOR</p>
+              <h2 id="goal-form-heading">目標を追加</h2>
+            </div>
+          </div>
+
+          <form id="goal-form">
+
+            <input type="hidden" id="goal-id">
+
+            <label>
+              目標名
+              <input
+                type="text"
+                id="goal-title"
+                placeholder="例：第一志望合格"
+                maxlength="100"
+                required>
+            </label>
+
+            <label>
+              親目標
+              <select id="goal-parent">
+                <option value="">最終目標・親目標なし</option>
+              </select>
+            </label>
+
+            <label>
+              説明
+              <textarea
+                id="goal-description"
+                placeholder="この目標を達成するために必要なこと"></textarea>
+            </label>
+
+            <label>
+              期限
+              <input type="date" id="goal-deadline">
+            </label>
+
+            <label>
+              完了率
+              <input
+                type="number"
+                id="goal-progress"
+                min="0"
+                max="100"
+                value="0">
+            </label>
+
+            <div class="button-row">
+
+              <button class="primary-button" type="submit">
+                保存
+              </button>
+
+              <button
+                class="secondary-button"
+                id="goal-form-cancel"
+                type="button">
+                キャンセル
+              </button>
+
+            </div>
+
+          </form>
+
+        </section>
+
+      </section>
+
+
+
+      <!-- ====================================
+           COUNTDOWN
+      ===================================== -->
+
+      <section class="page" id="page-countdown" data-page="countdown">
+
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">TIME UNTIL YOUR FUTURE</p>
+            <h2>Countdown</h2>
+          </div>
+          <span class="badge">IMPORTANT EVENTS</span>
+        </div>
+
+
+        <section class="panel">
+
+          <p class="eyebrow">NEXT DESTINATION</p>
+
+          <h2 id="countdown-main-title">
+            イベント未設定
+          </h2>
+
+          <div class="countdown-number" id="countdown-main-days">
+            -- DAYS
+          </div>
+
+          <p class="muted-text" id="countdown-main-date">
+            イベントを登録してください。
+          </p>
+
+        </section>
+
+
+        <section class="panel">
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">EVENT MANAGEMENT</p>
+              <h2>イベントを追加</h2>
+            </div>
+          </div>
+
+          <form id="countdown-form">
+
+            <label>
+              イベント名
+              <input
+                type="text"
+                id="countdown-title"
+                placeholder="例：大学入試"
+                maxlength="100"
+                required>
+            </label>
+
+            <label>
+              日付
+              <input type="date" id="countdown-date" required>
+            </label>
+
+            <label>
+              メモ
+              <textarea
+                id="countdown-note"
+                placeholder="イベントについて"></textarea>
+            </label>
+
+            <button class="primary-button" type="submit">
+              イベントを保存
+            </button>
+
+          </form>
+
+        </section>
+
+
+        <section class="panel">
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">YOUR EVENTS</p>
+              <h2>登録済みイベント</h2>
+            </div>
+          </div>
+
+          <ul class="item-list" id="countdown-list">
+            <li class="empty-message">イベントはありません。</li>
+          </ul>
+
+        </section>
+
+      </section>
+
+
+
+      <!-- ====================================
+           REVIEW
+      ===================================== -->
+
+      <section class="page" id="page-review" data-page="review">
+
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">REFLECT AND IMPROVE</p>
+            <h2>Review</h2>
+          </div>
+          <span class="badge">DAILY JOURNAL</span>
+        </div>
+
+
+        <section class="panel">
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">DAILY REFLECTION</p>
+              <h2>今日の振り返り</h2>
+            </div>
+          </div>
+
+          <form id="review-form">
+
+            <label>
+              日付
+              <input type="date" id="review-date" required>
+            </label>
+
+            <label>
+              今日できたこと
+              <textarea
+                id="review-achievements"
+                placeholder="今日頑張ったこと、達成できたこと"></textarea>
+            </label>
+
+            <label>
+              改善したいこと
+              <textarea
+                id="review-improvements"
+                placeholder="次に改善したいこと"></textarea>
+            </label>
+
+            <label>
+              明日の目標
+              <textarea
+                id="review-tomorrow"
+                placeholder="明日取り組むこと"></textarea>
+            </label>
+
+            <button class="primary-button" type="submit">
+              振り返りを保存
+            </button>
+
+          </form>
+
+        </section>
+
+
+        <section class="panel">
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">PAST REFLECTIONS</p>
+              <h2>過去の振り返り</h2>
+            </div>
+          </div>
+
+          <ul class="item-list" id="review-list">
+            <li class="empty-message">記録がありません。</li>
+          </ul>
+
+        </section>
+
+      </section>
+
+
+
+      <!-- ====================================
+           SETTINGS
+      ===================================== -->
+
+      <section class="page" id="page-settings" data-page="settings">
+
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">CUSTOMIZE YOUR UNIVERSE</p>
+            <h2>Settings</h2>
+          </div>
+          <span class="badge">SYSTEM</span>
+        </div>
+
+
+        <section class="panel">
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">VISUAL EXPERIENCE</p>
+              <h2>デザイン設定</h2>
+            </div>
+          </div>
+
+          <p class="muted-text">
+            ALGOLの画面デザインを4つのモードから選択できます。
+          </p>
+
+          <div class="mode-selector" id="mode-selector">
+
+            <button
+              class="mode-card active"
+              type="button"
+              data-mode="0">
+
+              <span class="mode-preview mode-preview-0"></span>
+
+              <strong>MODE 0</strong>
+              <span>Cosmos</span>
+
+            </button>
+
+            <button
+              class="mode-card"
+              type="button"
+              data-mode="1">
+
+              <span class="mode-preview mode-preview-1"></span>
+
+              <strong>MODE 1</strong>
+              <span>Minimal</span>
+
+            </button>
+
+            <button
+              class="mode-card"
+              type="button"
+              data-mode="2">
+
+              <span class="mode-preview mode-preview-2"></span>
+
+              <strong>MODE 2</strong>
+              <span>Galaxy</span>
+
+            </button>
+
+            <button
+              class="mode-card"
+              type="button"
+              data-mode="3">
+
+              <span class="mode-preview mode-preview-3"></span>
+
+              <strong>MODE 3</strong>
+              <span>Focus</span>
+
+            </button>
+
+          </div>
+
+          <p class="muted-text" id="mode-description">
+            MODE 0：ALGOL標準の宇宙デザイン
+          </p>
+
+        </section>
+
+
+        <section class="panel">
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">STUDY TARGET</p>
+              <h2>学習目標設定</h2>
+            </div>
+          </div>
+
+          <form id="target-settings-form">
+
+            <label>
+              1日の目標時間（分）
+              <input
+                type="number"
+                id="daily-target"
+                min="1"
+                max="1440"
+                value="60"
+                required>
+            </label>
+
+            <label>
+              1週間の目標時間（分）
+              <input
+                type="number"
+                id="weekly-target"
+                min="1"
+                max="10080"
+                value="420"
+                required>
+            </label>
+
+            <button class="primary-button" type="submit">
+              目標時間を保存
+            </button>
+
+          </form>
+
+        </section>
+
+
+        <section class="panel">
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">NOTIFICATION</p>
+              <h2>通知設定</h2>
+            </div>
+          </div>
+
+          <div class="setting-list">
+
+            <label class="setting-row">
+              <span>リマインダー</span>
+              <input type="checkbox" id="reminder-enabled">
+            </label>
+
+            <label class="setting-row">
+              <span>予定の通知</span>
+              <input type="checkbox" id="schedule-notification">
+            </label>
+
+          </div>
+
+        </section>
+
+
+        <section class="panel">
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">DATA MANAGEMENT</p>
+              <h2>データ管理</h2>
+            </div>
+          </div>
+
+          <p class="muted-text">
+            学習記録や予定などのデータ管理を行います。
+          </p>
+
+          <div class="button-row">
+
+            <button
+              class="secondary-button"
+              id="export-data"
+              type="button">
+              データを書き出す
+            </button>
+
+            <button
+              class="secondary-button"
+              id="import-data-button"
+              type="button">
+              データを読み込む
+            </button>
+
+            <input
+              type="file"
+              id="import-data-file"
+              accept="application/json,.json"
+              hidden>
+
+          </div>
+
+        </section>
+
+
+        <section class="panel app-information">
+
+          <p class="eyebrow">ABOUT ALGOL</p>
+          <h2>ALGOL</h2>
+          <p>YOUR PERSONAL UNIVERSE</p>
+          <p class="muted-text">Version 1.0</p>
+
+        </section>
+
+      </section>
+
+
+    </main>
+
+
+    <!-- ======================================
+         BOTTOM NAVIGATION
+    ======================================= -->
+
+    <nav class="bottom-nav" id="bottom-nav">
+
+      <button class="active" data-page="today" type="button">
+        <span>⌂</span>
+        <small>Home</small>
+      </button>
+
+      <button data-page="schedule" type="button">
+        <span>◷</span>
+        <small>日程</small>
+      </button>
+
+      <button data-page="study" type="button">
+        <span>✦</span>
+        <small>勉強</small>
+      </button>
+
+      <button data-page="statistics" type="button">
+        <span>◉</span>
+        <small>統計</small>
+      </button>
+
+      <button data-page="goals" type="button">
+        <span>◎</span>
+        <small>目標</small>
+      </button>
+
+    </nav>
+
+
+  </div>
+</body>
 </html>
