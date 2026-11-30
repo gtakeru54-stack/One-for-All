@@ -1,16 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 512 512">
 
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#5b62e8"/>
-  <rect x="112" y="104" width="288" height="304" rx="42" fill="#ffffff"/>
-  <rect x="112" y="104" width="288" height="84" rx="42" fill="#e9eaff"/>
-  <path d="M180 82v64M332 82v64" stroke="#ffffff" stroke-width="24" stroke-linecap="round"/>
-  <g fill="#5b62e8">
-    <rect x="156" y="222" width="48" height="42" rx="10"/>
-    <rect x="232" y="222" width="48" height="42" rx="10"/>
-    <rect x="308" y="222" width="48" height="42" rx="10"/>
-    <rect x="156" y="290" width="48" height="42" rx="10"/>
-    <rect x="232" y="290" width="48" height="42" rx="10"/>
-    <rect x="308" y="290" width="48" height="42" rx="10"/>
-  </g>
-  <path d="m222 354 24 24 48-52" fill="none" stroke="#43b58a" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <radialGradient id="bg">
+      <stop offset="0%" stop-color="#172e50"/>
+      <stop offset="100%" stop-color="#070d1c"/>
+    </radialGradient>
+
+    <linearGradient id="star" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#8be8ff"/>
+      <stop offset="100%" stop-color="#7295ff"/>
+    </linearGradient>
+
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="112"
+        fill="url(#bg)"/>
+
+  <circle cx="256" cy="235" r="135"
+          fill="none"
+          stroke="#6fcfff"
+          stroke-width="3"
+          opacity="0.25"
+          transform="rotate(-28 256 235)"/>
+
+  <ellipse cx="256" cy="235"
+           rx="185" ry="85"
+           fill="none"
+           stroke="#7b9fff"
+           stroke-width="3"
+           opacity="0.55"
+           transform="rotate(-28 256 235)"/>
+
+  <circle cx="390" cy="150" r="12"
+          fill="#8be8ff"/>
+
+  <circle cx="390" cy="150" r="25"
+          fill="#8be8ff"
+          opacity="0.35"
+          filter="url(#glow)"/>
+
+  <circle cx="128" cy="300" r="8"
+          fill="#a5baff"/>
+
+  <circle cx="256" cy="235" r="75"
+          fill="#72cfff"
+          opacity="0.25"
+          filter="url(#glow)"/>
+
+  <path d="M256 125
+           L281 210
+           L366 235
+           L281 260
+           L256 345
+           L231 260
+           L146 235
+           L231 210 Z"
+        fill="url(#star)"/>
+
+  <circle cx="256" cy="235" r="13"
+          fill="#ffffff"/>
+
+  <text x="256" y="435"
+        text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="43"
+        font-weight="700"
+        letter-spacing="10"
+        fill="#d9efff">ALGOL</text>
+
 </svg>
