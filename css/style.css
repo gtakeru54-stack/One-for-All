@@ -4,9 +4,9 @@
    css/style.css
 
    MODE 0 : COSMOS
-   MODE 1 : MINIMAL
-   MODE 2 : GALAXY
-   MODE 3 : FOCUS
+   MODE 1 : OBSIDIAN
+   MODE 2 : NEBULA
+   MODE 3 : AURORA
    ========================================================= */
 
 
@@ -24,8 +24,8 @@
   --bg: #070b19;
   --bg-secondary: #0b1327;
 
-  --panel: rgba(17, 28, 53, 0.92);
-  --panel-soft: rgba(13, 23, 45, 0.88);
+  --panel: rgba(17, 28, 53, 0.94);
+  --panel-soft: rgba(13, 23, 45, 0.90);
   --panel-hover: rgba(35, 54, 91, 0.55);
 
   --line: rgba(145, 176, 255, 0.17);
@@ -47,28 +47,28 @@
   --sat: #8ecbff;
   --holiday: #ffd58e;
 
-  --shadow:
-    0 18px 50px rgba(0, 0, 0, 0.28);
-
-  --glow:
-    0 0 28px rgba(114, 225, 237, 0.12);
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+  --glow: 0 0 28px rgba(114, 225, 237, 0.12);
 
   --radius: 20px;
   --radius-small: 12px;
 
-  --transition:
-    0.22s ease;
+  --transition: 0.22s ease;
 }
 
 
-/* MODE 0 : COSMOS */
+/* =========================================================
+   02. THEME MODES
+   ========================================================= */
+
+/* COSMOS */
 
 body[data-mode="0"] {
   --bg: #070b19;
   --bg-secondary: #0b1327;
 
-  --panel: rgba(17, 28, 53, 0.92);
-  --panel-soft: rgba(13, 23, 45, 0.88);
+  --panel: rgba(17, 28, 53, 0.94);
+  --panel-soft: rgba(13, 23, 45, 0.90);
 
   --accent: #8aa2ff;
   --accent-strong: #6e83ed;
@@ -77,8 +77,7 @@ body[data-mode="0"] {
   --cyan: #72e1ed;
 }
 
-
-/* MODE 1 : MINIMAL */
+/* OBSIDIAN */
 
 body[data-mode="1"] {
   --bg: #101319;
@@ -96,14 +95,11 @@ body[data-mode="1"] {
 
   --cyan: #b6d8e8;
 
-  --shadow:
-    0 12px 30px rgba(0, 0, 0, 0.22);
-
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
   --glow: none;
 }
 
-
-/* MODE 2 : GALAXY */
+/* NEBULA */
 
 body[data-mode="2"] {
   --bg: #10091f;
@@ -121,15 +117,11 @@ body[data-mode="2"] {
 
   --cyan: #83dfff;
 
-  --shadow:
-    0 18px 50px rgba(0, 0, 0, 0.34);
-
-  --glow:
-    0 0 32px rgba(195, 154, 255, 0.16);
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.34);
+  --glow: 0 0 32px rgba(195, 154, 255, 0.16);
 }
 
-
-/* MODE 3 : FOCUS */
+/* AURORA */
 
 body[data-mode="3"] {
   --bg: #091510;
@@ -147,16 +139,13 @@ body[data-mode="3"] {
 
   --cyan: #8ee9db;
 
-  --shadow:
-    0 18px 45px rgba(0, 0, 0, 0.25);
-
-  --glow:
-    0 0 26px rgba(126, 230, 189, 0.10);
+  --shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+  --glow: 0 0 26px rgba(126, 230, 189, 0.10);
 }
 
 
 /* =========================================================
-   02. GLOBAL
+   03. GLOBAL
    ========================================================= */
 
 html {
@@ -246,15 +235,19 @@ button:disabled {
   display: none !important;
 }
 
+img,
+svg {
+  max-width: 100%;
+}
+
 
 /* =========================================================
-   03. APP LAYOUT
+   04. APP LAYOUT
    ========================================================= */
 
 .app-shell {
   width: 100%;
   max-width: 1120px;
-
   min-height: 100vh;
 
   margin: 0 auto;
@@ -269,6 +262,8 @@ button:disabled {
   display: flex;
   flex-direction: column;
   gap: 18px;
+
+  min-width: 0;
 }
 
 .page {
@@ -298,13 +293,12 @@ button:disabled {
 
 
 /* =========================================================
-   04. TOPBAR
+   05. TOPBAR
    ========================================================= */
 
 .topbar {
   position: sticky;
   top: 0;
-
   z-index: 20;
 
   display: flex;
@@ -382,7 +376,6 @@ button:disabled {
 .icon-button:hover {
   background: var(--accent-soft);
   border-color: var(--line-strong);
-
   transform: translateY(-1px);
 }
 
@@ -392,7 +385,7 @@ button:disabled {
 
 
 /* =========================================================
-   05. HEADINGS
+   06. HEADINGS
    ========================================================= */
 
 h1,
@@ -426,13 +419,22 @@ p {
   text-align: center;
 }
 
+.muted-text,
+.small-muted {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
 .muted-text {
   margin: 8px 0 0;
-
-  color: var(--muted);
-
   font-size: 0.84rem;
-  line-height: 1.65;
+}
+
+.small-muted {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.74rem;
+  overflow-wrap: anywhere;
 }
 
 .section-head {
@@ -450,12 +452,11 @@ p {
 
 
 /* =========================================================
-   06. PANELS
+   07. PANELS
    ========================================================= */
 
 .panel {
   position: relative;
-
   min-width: 0;
 
   padding: 20px;
@@ -495,7 +496,7 @@ p {
 
 
 /* =========================================================
-   07. BADGES
+   08. BADGES
    ========================================================= */
 
 .badge {
@@ -522,7 +523,7 @@ p {
 
 
 /* =========================================================
-   08. HOME HERO
+   09. HOME HERO
    ========================================================= */
 
 .home-hero {
@@ -619,15 +620,12 @@ p {
 
 
 /* =========================================================
-   09. STATISTICS GRID
+   10. STATISTICS GRID
    ========================================================= */
 
 .stats-grid {
   display: grid;
-
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
-
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -644,11 +642,9 @@ p {
 
 .stat-box span {
   display: block;
-
   margin-bottom: 8px;
 
   color: var(--muted);
-
   font-size: 0.72rem;
 }
 
@@ -665,30 +661,24 @@ p {
 
 
 /* =========================================================
-   10. GRID LAYOUT
+   11. GRID LAYOUT
    ========================================================= */
 
 .two-column {
   display: grid;
-
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
-
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
 .two-small {
   display: grid;
-
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
-
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
 
 /* =========================================================
-   11. GOAL RING
+   12. GOAL RING
    ========================================================= */
 
 .goal-ring {
@@ -737,7 +727,7 @@ p {
 
 
 /* =========================================================
-   12. COUNTDOWN
+   13. COUNTDOWN
    ========================================================= */
 
 .countdown-number {
@@ -756,15 +746,12 @@ p {
 
 
 /* =========================================================
-   13. QUICK ACTIONS
+   14. QUICK ACTIONS
    ========================================================= */
 
 .quick-actions {
   display: grid;
-
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
-
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -793,7 +780,6 @@ p {
 .quick-action:hover {
   background: var(--accent-soft);
   border-color: var(--line-strong);
-
   transform: translateY(-2px);
 }
 
@@ -809,13 +795,12 @@ p {
 
 
 /* =========================================================
-   14. LISTS
+   15. LISTS
    ========================================================= */
 
 .item-list {
   display: flex;
   flex-direction: column;
-
   gap: 9px;
 
   padding: 0;
@@ -845,8 +830,24 @@ p {
   min-width: 0;
 }
 
+.item-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+
+  min-width: 0;
+}
+
+.item-text strong {
+  color: var(--text);
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+
 .item-list li.empty-message,
-.empty-message {
+.empty-message,
+.empty-state {
   display: block;
 
   padding: 15px;
@@ -855,6 +856,7 @@ p {
 
   text-align: center;
   font-size: 0.82rem;
+  line-height: 1.7;
 }
 
 .delete-button {
@@ -870,18 +872,24 @@ p {
   color: #ffb5c0;
 
   font-size: 0.75rem;
+
+  transition: var(--transition);
+}
+
+.delete-button:hover {
+  background: rgba(255, 132, 149, 0.17);
+  border-color: rgba(255, 132, 149, 0.5);
 }
 
 
 /* =========================================================
-   15. CALENDAR
+   16. CALENDAR
    ========================================================= */
 
 .calendar-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   gap: 12px;
 }
 
@@ -893,10 +901,7 @@ p {
 .weekday-row,
 .calendar-grid {
   display: grid;
-
-  grid-template-columns:
-    repeat(7, minmax(0, 1fr));
-
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 5px;
 }
 
@@ -933,6 +938,7 @@ p {
 
   width: 100%;
   min-width: 0;
+  min-height: 0;
 
   aspect-ratio: 1 / 1;
 
@@ -992,11 +998,9 @@ p {
 .day-meta {
   display: flex;
   flex-direction: column;
-
   gap: 3px;
 
   width: 100%;
-
   margin-top: auto;
 }
 
@@ -1024,13 +1028,11 @@ p {
 .calendar-legend {
   display: flex;
   flex-wrap: wrap;
-
   gap: 14px;
 
   margin-top: 15px;
 
   color: var(--muted);
-
   font-size: 0.72rem;
 }
 
@@ -1054,20 +1056,18 @@ p {
 
 
 /* =========================================================
-   16. FORMS
+   17. FORMS
    ========================================================= */
 
 form {
   display: flex;
   flex-direction: column;
-
   gap: 13px;
 }
 
 label {
   display: flex;
   flex-direction: column;
-
   gap: 7px;
 
   min-width: 0;
@@ -1110,7 +1110,6 @@ input:focus,
 textarea:focus,
 select:focus {
   border-color: var(--accent);
-
   background: rgba(10, 20, 40, 0.95);
 }
 
@@ -1149,7 +1148,7 @@ textarea {
 
 
 /* =========================================================
-   17. BUTTONS
+   18. BUTTONS
    ========================================================= */
 
 .primary-button,
@@ -1157,7 +1156,6 @@ textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   gap: 7px;
 
   min-height: 42px;
@@ -1209,9 +1207,7 @@ textarea {
 .button-row {
   display: flex;
   flex-wrap: wrap;
-
   gap: 10px;
-
   margin-top: 4px;
 }
 
@@ -1221,15 +1217,12 @@ textarea {
 
 
 /* =========================================================
-   18. TIMER
+   19. TIMER
    ========================================================= */
 
 .study-selection {
   display: grid;
-
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
-
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -1244,7 +1237,6 @@ textarea {
   font-weight: 850;
 
   font-variant-numeric: tabular-nums;
-
   letter-spacing: 0.07em;
 
   text-shadow:
@@ -1268,7 +1260,7 @@ textarea {
 
 
 /* =========================================================
-   19. PROGRESS
+   20. PROGRESS
    ========================================================= */
 
 .progress-track {
@@ -1309,15 +1301,12 @@ textarea {
 
 
 /* =========================================================
-   20. STATISTICS
+   21. STATISTICS
    ========================================================= */
 
 .statistics-summary {
   display: grid;
-
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
-
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 
   margin: 15px 0;
@@ -1334,7 +1323,6 @@ textarea {
 
 .statistics-summary span {
   display: block;
-
   margin-bottom: 7px;
 
   color: var(--muted);
@@ -1390,7 +1378,7 @@ textarea {
 
 
 /* =========================================================
-   21. GOAL MAP
+   22. GOAL MAP
    ========================================================= */
 
 .goal-introduction {
@@ -1410,7 +1398,6 @@ textarea {
 .goal-map-toolbar {
   display: flex;
   flex-wrap: wrap;
-
   gap: 8px;
 
   margin: 15px 0;
@@ -1449,13 +1436,11 @@ textarea {
   overflow: hidden;
 
   touch-action: none;
-
   overscroll-behavior: contain;
 }
 
 .goal-map-canvas {
   position: absolute;
-
   top: 0;
   left: 0;
 
@@ -1473,7 +1458,6 @@ textarea {
   height: 100%;
 
   overflow: visible;
-
   pointer-events: none;
 }
 
@@ -1506,7 +1490,6 @@ textarea {
     );
 
   color: var(--text);
-
   text-align: center;
 
   box-shadow:
@@ -1515,7 +1498,6 @@ textarea {
   transform: translate(-50%, -50%);
 
   cursor: grab;
-
   touch-action: none;
 
   user-select: none;
@@ -1541,9 +1523,7 @@ textarea {
 
 .goal-node small {
   margin-top: 5px;
-
   color: var(--muted);
-
   font-size: 0.62rem;
 }
 
@@ -1599,7 +1579,58 @@ textarea {
 
 
 /* =========================================================
-   22. SETTINGS
+   23. GOAL LIST
+   ========================================================= */
+
+.goal-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.goal-row input {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+}
+
+.goal-row span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   24. RECORDS
+   ========================================================= */
+
+.record-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding: 13px;
+
+  border: 1px solid var(--line);
+  border-radius: 13px;
+
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.record-item + .record-item {
+  margin-top: 9px;
+}
+
+
+/* =========================================================
+   25. SETTINGS
    ========================================================= */
 
 .setting-list {
@@ -1626,7 +1657,6 @@ textarea {
   background: rgba(255, 255, 255, 0.025);
 
   color: var(--text);
-
   font-size: 0.82rem;
 }
 
@@ -1634,12 +1664,19 @@ textarea {
   width: auto;
 }
 
+.setting-row input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+}
+
+.setting-row select {
+  width: auto;
+  max-width: 55%;
+}
+
 .mode-selector {
   display: grid;
-
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
-
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 
   margin-top: 16px;
@@ -1648,7 +1685,6 @@ textarea {
 .mode-card {
   display: flex;
   flex-direction: column;
-
   gap: 5px;
 
   padding: 11px;
@@ -1659,7 +1695,6 @@ textarea {
   background: rgba(255, 255, 255, 0.025);
 
   color: var(--text);
-
   text-align: left;
 
   transition: var(--transition);
@@ -1671,7 +1706,6 @@ textarea {
 
 .mode-card.active {
   border-color: var(--accent);
-
   background: var(--accent-soft);
 
   box-shadow:
@@ -1732,7 +1766,7 @@ textarea {
 
 
 /* =========================================================
-   23. SIDE MENU
+   26. SIDE MENU
    ========================================================= */
 
 .side-menu {
@@ -1763,7 +1797,6 @@ textarea {
     20px 0 50px rgba(0, 0, 0, 0.35);
 
   transform: translateX(-110%);
-
   transition: transform 0.26s ease;
 
   overflow-y: auto;
@@ -1777,7 +1810,6 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   gap: 10px;
 
   margin-bottom: 24px;
@@ -1790,7 +1822,6 @@ textarea {
 .side-nav {
   display: flex;
   flex-direction: column;
-
   gap: 8px;
 }
 
@@ -1805,7 +1836,6 @@ textarea {
   background: rgba(255, 255, 255, 0.025);
 
   color: var(--text);
-
   text-align: left;
 
   font-size: 0.87rem;
@@ -1819,19 +1849,15 @@ textarea {
 
 .side-nav-item.active {
   border-color: var(--line-strong);
-
   background: var(--accent-soft);
-
   color: var(--cyan);
 }
 
 .side-menu-footer {
   margin-top: auto;
-
   padding-top: 25px;
 
   color: var(--muted);
-
   font-size: 0.65rem;
 }
 
@@ -1849,7 +1875,7 @@ textarea {
 
 
 /* =========================================================
-   24. BOTTOM NAVIGATION
+   27. BOTTOM NAVIGATION
    ========================================================= */
 
 .bottom-nav {
@@ -1861,9 +1887,7 @@ textarea {
   z-index: 30;
 
   display: grid;
-
-  grid-template-columns:
-    repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 
   gap: 4px;
 
@@ -1872,7 +1896,6 @@ textarea {
   padding: 8px;
 
   border: 1px solid var(--line);
-
   border-radius: 19px;
 
   background: rgba(9, 16, 33, 0.92);
@@ -1906,6 +1929,9 @@ textarea {
 
   color: var(--muted);
 
+  font-size: 0.72rem;
+  font-weight: 650;
+
   transition: var(--transition);
 }
 
@@ -1921,9 +1947,7 @@ textarea {
 
 .bottom-nav button.active {
   border-color: rgba(138, 162, 255, 0.18);
-
   background: var(--accent-soft);
-
   color: var(--cyan);
 }
 
@@ -1933,7 +1957,7 @@ textarea {
 
 
 /* =========================================================
-   25. APP INFORMATION / EMPTY STATES
+   28. APP INFORMATION / EMPTY STATES
    ========================================================= */
 
 .app-information p {
@@ -1941,13 +1965,14 @@ textarea {
 }
 
 .chart-placeholder,
-.empty-message {
+.empty-message,
+.empty-state {
   line-height: 1.7;
 }
 
 
 /* =========================================================
-   26. SCROLLBAR
+   29. SCROLLBAR
    ========================================================= */
 
 * {
@@ -1971,7 +1996,7 @@ textarea {
 
 
 /* =========================================================
-   27. RESPONSIVE : TABLET
+   30. RESPONSIVE : TABLET
    ========================================================= */
 
 @media (min-width: 721px) {
@@ -2000,7 +2025,7 @@ textarea {
 
 
 /* =========================================================
-   28. RESPONSIVE : MOBILE
+   31. RESPONSIVE : MOBILE
    ========================================================= */
 
 @media (max-width: 720px) {
@@ -2130,7 +2155,7 @@ textarea {
 
 
 /* =========================================================
-   29. RESPONSIVE : SMALL MOBILE
+   32. RESPONSIVE : SMALL MOBILE
    ========================================================= */
 
 @media (max-width: 380px) {
@@ -2191,7 +2216,7 @@ textarea {
 
 
 /* =========================================================
-   30. ACCESSIBILITY
+   33. ACCESSIBILITY
    ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
