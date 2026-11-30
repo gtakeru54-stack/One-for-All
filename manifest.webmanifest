@@ -1,21 +1,22 @@
+
 {
   "id": "/One-for-All/",
-  "name": "ALGOL — Study Constellation",
+  "name": "ALGOL",
   "short_name": "ALGOL",
-  "description": "ALGOL — 学習、目標、時間、未来をつなぐ学習管理アプリ",
+  "description": "学習・時間・目標・日程をひとつにつなぐ個人向け管理アプリ",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0b1220",
-  "theme_color": "#0b1220",
+  "background_color": "#070b19",
+  "theme_color": "#070b19",
   "icons": [
     {
       "src": "./icons/app-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
