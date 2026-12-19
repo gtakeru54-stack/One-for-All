@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a0c11">
+<title>おくれ・すすみ</title>
+<style>
+:root{--bg:#0a0c11;--card:rgba(255,255,255,.045);--bd:rgba(255,255,255,.09);--tx:#eef1f7;--mu:#98a0b5;--ac:#6ea8ff;--ac2:#a78bfa;--ok:#4ade80;--wn:#fbbf24;--rd:#f87171}
+*{box-sizing:border-box}
+html,body,button{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+input,select{-webkit-user-select:text;user-select:text}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1b2140 0,transparent 60%),var(--bg);color:var(--tx);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+#app{max-width:520px;margin:auto;padding:max(16px,env(safe-area-inset-top)) 16px 120px}
+header{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 14px}
+header b{font-size:13px;letter-spacing:.18em;color:var(--mu);font-weight:600}header span{font-size:12px;color:var(--mu)}
+.tab{display:none}.tab.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:18px;margin:12px 0}
+h3{margin:0 0 12px;font-size:12px;letter-spacing:.14em;color:var(--mu);font-weight:600}
+.hero{display:flex;align-items:center;gap:16px}.hero .t{flex:1;min-width:0}
+.big{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.pill{display:inline-block;font-size:11px;padding:3px 10px;border-radius:99px;margin-bottom:8px;font-weight:600}
+.ok{color:var(--ok)}.wn{color:var(--wn)}.pill.ok{background:rgba(74,222,128,.12)}.pill.wn{background:rgba(251,191,36,.12)}
+.sm{font-size:12.5px;color:var(--mu);line-height:1.65}
+input,select,button{font:inherit;font-size:16px;min-height:46px;border-radius:14px;border:1px solid var(--bd);background:rgba(255,255,255,.06);color:var(--tx);padding:10px 14px;margin:4px 0}
+input,select{width:100%}
+button{cursor:pointer;transition:transform .08s,background .2s}button:active{transform:scale(.96)}
+button.pr{background:linear-gradient(135deg,var(--ac),var(--ac2));border:0;font-weight:700;color:#0a0c11;width:100%}
+button.gh{background:rgba(255,255,255,.07)}button.wide{width:100%}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.chips button{padding:10px 0;font-weight:600}.chips .m{color:var(--rd)}
+.sel{background:linear-gradient(135deg,var(--ac),var(--ac2))!important;color:#0a0c11!important;border:0!important;font-weight:700}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch}
+.scroll button{flex:none;white-space:nowrap;padding:8px 16px;border-radius:99px;font-size:14px;margin:0;min-height:40px}
+svg{width:100%;height:auto;display:block}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--mu);margin-top:8px}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.note{border-top:1px solid var(--bd);padding:10px 0;font-size:15px;line-height:1.55}.note a{color:var(--mu);text-decoration:none}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:7px 4px;border-top:1px solid var(--bd)}th{color:var(--mu);font-weight:500;text-align:right}th:first-child,td:first-child{text-align:left}td{text-align:right}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kpi div{background:rgba(255,255,255,.04);border-radius:14px;padding:12px}.kpi b{display:block;font-size:22px}.kpi span{font-size:11.5px;color:var(--mu)}
+.bar{height:10px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:9px}
+label.sm{display:block;margin-top:8px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:8px 12px max(10px,env(safe-area-inset-bottom));background:rgba(10,12,17,.86);backdrop-filter:blur(18px);border-top:1px solid var(--bd);z-index:20}
+nav div{display:flex;max-width:520px;width:100%;gap:2px}
+nav button{flex:1;background:none;border:0;color:var(--mu);font-size:10.5px;padding:6px 0;margin:0;min-height:50px;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:12px}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--ac);background:rgba(110,168,255,.1)}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);max-width:92vw;background:rgba(30,34,50,.97);border:1px solid var(--bd);padding:11px 18px;border-radius:18px;font-size:13px;opacity:0;transition:.25s;z-index:60;pointer-events:none}#toast.on{opacity:1;transform:translateX(-50%)}
+#seal{display:none;position:fixed;inset:0;z-index:50;background:#000;color:#555;text-align:center;padding-top:28vh}
+#seal .t{font-size:64px;font-weight:200;letter-spacing:.05em}
+#after{display:none;position:fixed;inset:0;z-index:100;overflow-y:auto;background:var(--bg);padding:24px 20px 140px}
+</style></head><body>
+<div id="app">
+<header><b>OKURE · SUSUMI</b><span id="hdate"></span></header>
+
+<section id="t-setup" class="tab"><div class="card"><h3>目標を登録</h3>
+<input id="name" placeholder="教材名(例: 青チャート)">
+<div class="row"><input id="sub" list="subs" placeholder="教科(例: 数学)"><input id="unit" list="units" value="ページ" placeholder="単位"></div>
+<datalist id="subs"></datalist><datalist id="units"><option>ページ</option><option>問題</option><option>語</option><option>回</option><option>分</option><option>時間</option></datalist>
+<p class="sm" style="margin:6px 0 0">目標は「数」だけで決められます。次のどれか1つの組み合わせで足ります。</p>
+<div class="row"><input id="total" type="number" inputmode="decimal" step="any" placeholder="全体の量"><input id="days" type="number" inputmode="numeric" placeholder="何日で?"></div>
+<input id="perday" type="number" inputmode="decimal" step="any" placeholder="1日の量(量と日数があれば空欄でOK)">
+<input id="rate" type="number" inputmode="decimal" step="any" placeholder="1時間で進む量の目安(任意)">
+<p class="sm">例: 全体300+30日 / 全体300+1日10 / 1日10だけ(終わりを決めない)。1時間の目安があると、必要な時間を逆算できます。</p>
+<button class="pr" onclick="save()">登録して開始</button>
+<button id="cancelAdd" class="gh wide" style="display:none" onclick="cancelAdd()">キャンセル</button></div></section>
+
+<section id="t-home" class="tab">
+<div class="scroll" id="mats"></div>
+<div class="card"><div class="hero"><svg id="ring" viewBox="0 0 120 120" style="width:124px;flex:none"></svg>
+<div class="t"><span id="pill" class="pill"></span><div class="big" id="delta"></div><div class="sm" id="mname"></div></div></div>
+<p class="sm" id="detail" style="margin:12px 0 0"></p></div>
+<div class="card"><h3>今日のノルマ</h3><div id="today"></div></div>
+<div class="card"><h3>次の一手</h3><div id="next1"></div></div>
+<div class="card"><h3>今日の完了</h3><div class="row chips" id="qp"></div><div class="row chips" id="qm"></div>
+<div class="row"><input id="amt" type="number" inputmode="decimal" step="any" placeholder="数を入力"><button class="gh" onclick="addAmt(1)">追加</button><button class="gh m" style="color:var(--rd)" onclick="addAmt(-1)">引く</button></div>
+<button class="gh wide" onclick="undo()">直前を取り消す</button></div>
+<div class="card"><h3>計画と実績</h3><div id="cum"></div><div class="lg"><span><i style="background:#666"></i>計画</span><span><i style="background:var(--ac)"></i>実績</span></div></div>
+<button class="gh wide" style="color:var(--rd);font-size:13px" onclick="delMat()">この教材を削除</button>
+</section>
+
+<section id="t-seal" class="tab">
+<div class="card"><h3>スマホ封印</h3>
+<label class="sm">教材</label><select id="smat"></select>
+<label class="sm">時間帯</label><select id="cond"></select>
+<label class="sm">長さ(時間)</label>
+<div class="row chips" id="hrs"></div>
+<input id="hcustom" type="number" inputmode="decimal" step="0.25" placeholder="自分で指定(時間 例 1.25)" oninput="setHrs(+this.value,true)">
+<p class="sm" id="need"></p>
+<button class="pr" style="margin-top:8px" onclick="seal()">封印して紙で勉強する</button></div>
+<div class="card"><h3>時間帯の自動割り当て</h3><button class="gh wide" id="altb" onclick="toggleAlt()"></button><p class="sm" id="alttx"></p></div>
+<div class="card"><h3>条件の比較</h3><div id="exp"></div></div></section>
+
+<section id="t-note" class="tab"><div class="card"><h3>書き留める</h3>
+<div class="row"><select id="ntype"><option value="idea">💡 アイデア</option><option value="regret">😤 悔しかったこと</option></select>
+<select id="ntag"><option value="">タグ</option><option>時間帯</option><option>量</option><option>暗記</option><option>集中</option><option>計画</option><option>その他</option></select></div>
+<input id="ntext" placeholder="思いついたこと・悔しかったこと"><button class="pr" onclick="addNote()">保存</button></div>
+<div class="card"><h3>ログ</h3><select id="nfilter" onchange="render()"><option value="">すべて</option><option value="idea">アイデアのみ</option><option value="regret">悔しさのみ</option></select><div id="notes"></div></div></section>
+
+<section id="t-stat" class="tab">
+<div class="scroll" id="subf"></div>
+<div class="row"><button class="gh" id="modeb" onclick="toggleMode()"></button></div>
+<div class="card"><h3>次の一手(自動分析)</h3><div id="ins"></div></div>
+<div class="card"><h3>サマリー</h3><div class="kpi" id="kpi"></div></div>
+<div class="card"><h3>28日の推移</h3><div id="ctr"></div><div class="lg"><span><i style="background:var(--ac)"></i>毎日</span><span><i style="background:var(--wn)"></i>7日平均</span></div></div>
+<div class="card"><h3>学習カレンダー(12週)</h3><div id="heat"></div><div class="lg"><span>少</span><span id="hleg"></span><span>多</span></div></div>
+<div class="card"><h3>学習時間(直近14日)</h3><div id="ctm"></div></div>
+<div class="card"><h3>教科の割合</h3><div id="don"></div></div>
+<div class="card"><h3>曜日別の平均</h3><div id="cwd"></div></div>
+<div class="card"><h3>時間帯別(1回平均)</h3><div id="cband"></div></div>
+<div class="card"><h3>集中度別(1回平均)</h3><div id="cfoc"></div></div>
+<div class="card"><h3>悔しさが出た曜日</h3><div id="crg"></div></div>
+<div class="card"><h3>平日と休日</h3><div id="kind"></div></div>
+<div class="card"><h3>この7日間のふりかえり</h3><div id="wk"></div></div></section>
+
+<section id="t-data" class="tab">
+<div class="card"><h3>通知</h3><p class="sm" id="ntx"></p>
+<div class="row"><select id="nfrom"></select><select id="nto"></select></div>
+<button class="pr" onclick="enableNotif()">毎時間の通知を使う</button>
+<button class="gh wide" onclick="notifyNow(true)">いま試す</button>
+<button class="gh wide" onclick="exportICS()">カレンダー用の毎時リマインダー(.ics)</button>
+<button class="gh wide" onclick="offNotif()">通知をオフにする</button>
+<p class="sm">ブラウザの通知は、アプリを開いている間だけ届きます。閉じていても通知したいときは、.icsをカレンダーアプリに取り込んでください(完了済みかどうかは判定できません)。</p></div>
+<div class="card"><h3>1時間の目安</h3><button class="gh wide" onclick="setRate()">いまの教材の目安を設定</button><p class="sm" id="ratetx"></p></div>
+<div class="card"><h3>直近の封印</h3><div id="hist"></div></div>
+<div class="card"><h3>書き出し・復元</h3><div class="row"><button class="gh" onclick="exportCSV()">記録CSV</button><button class="gh" onclick="exportNotes()">メモCSV</button></div>
+<button class="gh wide" onclick="exportJSON()">バックアップ(JSON)</button><input type="file" id="imp" accept=".json" onchange="importJSON(event)">
+<button class="gh wide" style="color:var(--rd)" onclick="reset()">最初からやり直す</button></div></section>
+</div>
+
+<nav id="nav"><div>
+<button data-t="home" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>ホーム</button>
+<button data-t="seal" onclick="go('seal')"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>封印</button>
+<button data-t="note" onclick="go('note')"><svg viewBox="0 0 24 24"><path d="M4 4h16v13H8l-4 4z"/></svg>メモ</button>
+<button data-t="stat" onclick="go('stat')"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>分析</button>
+<button data-t="data" onclick="go('data')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>設定</button>
+</div></nav>
+<div id="toast"></div>
+<div id="seal"><div class="t" id="left"></div><p id="msg"></p><button class="gh" style="padding:12px 40px" onclick="endSeal()">終了</button></div>
+<div id="after"><h3>おつかれさま</h3><p class="sm">全部任意です。押さなくても保存できます。</p>
+<p id="pgl">進んだ量</p><input id="pg" type="number" inputmode="decimal" step="any" value="0">
+<p>集中できた?</p><div class="row"><button class="rb" data-k="f" data-v="1" onclick="rate('f',1)">1 低</button><button class="rb" data-k="f" data-v="2" onclick="rate('f',2)">2 普通</button><button class="rb" data-k="f" data-v="3" onclick="rate('f',3)">3 高</button></div>
+<p>難しさ</p><div class="row"><button class="rb" data-k="d" data-v="1" onclick="rate('d',1)">1 易</button><button class="rb" data-k="d" data-v="2" onclick="rate('d',2)">2 普通</button><button class="rb" data-k="d" data-v="3" onclick="rate('d',3)">3 難</button></div>
+<p>場所</p><select id="place"><option></option><option>自室</option><option>図書館</option><option>カフェ</option><option>リビング</option></select>
+<p>メモ(例: 眠かった)</p><input id="memo"><button class="pr" onclick="commit()" style="margin-top:16px">保存</button></div>
+<script>
+const K='okure_v1',day=86400000,CONDS=['朝','昼前','昼後','夜'];
+let S=JSON.parse(localStorage.getItem(K)||'null'),T=null,wl=null,leaves=0,cur=null,R={},TAB='home',HRS=0.5,ADD=false,SUB='',MODE='pct',TT,SW=null,INS=[];
+const $=i=>document.getElementById(i),today=()=>Math.floor((Date.now()+9*3600e3)/day);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function migrate(){if(!S)return;
+if(!S.mats){S.mats=[{id:1,n:S['n'],t:S['t'],d:S['d'],s:S['s']}];S.cur=1}
+S.mats.forEach(m=>{m.unit=m.unit||'ページ';m.sub=m.sub||'未分類'});
+S.conds=CONDS.slice();S.notes=S.notes||[];S.notif=S.notif||{on:false,from:8,to:22};if(!S.mats.find(x=>x.id===S.cur))S.cur=S.mats[0].id}
+migrate();
+const M=()=>S.mats.find(x=>x.id===S.cur)||S.mats[0],mof=l=>l.m||S.mats[0].id,matOf=l=>S.mats.find(x=>x.id===mof(l))||S.mats[0];
+const logs=()=>S.log.filter(l=>mof(l)===S.cur),pdOf=m=>m.t/m.d;
+const fmtN=v=>String(parseFloat((Math.round(v*100)/100).toFixed(2)));
+const up=(m,x)=>m.unit==='時間'?Math.ceil(x*10-1e-9)/10:Math.ceil(x-1e-9);
+function persist(){localStorage.setItem(K,JSON.stringify(S))}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(TT);TT=setTimeout(()=>e.classList.remove('on'),2600)}
+function done(m){m=m||M();return Math.round(S.log.filter(l=>mof(l)===m.id).reduce((a,l)=>a+l.p,0)*100)/100}
+function stateOf(m){const el=today()-m.s+1,pd=pdOf(m),sum=S.log.filter(l=>mof(l)===m.id),dn=sum.reduce((a,l)=>a+l.p,0),td=sum.filter(l=>l.day===today()).reduce((a,l)=>a+l.p,0),before=dn-td;
+const left=Math.max(1,m.d-el+1),rem0=Math.max(0,m.t-before),target=m.open?pd:(rem0>0?up(m,rem0/left):0),exp=m.open?pd*el:Math.min(m.t,pd*el);
+return{el,pd,dn,td,left,target,exp,dl:dn-exp,rem:Math.max(0,m.t-dn),todayRem:Math.max(0,target-td)}}
+function rateOf(m){if(m.unit==='時間')return{r:1,src:'単位'};if(m.unit==='分')return{r:60,src:'単位'};
+const ss=S.log.filter(l=>mof(l)===m.id&&l.sess&&l.act>0),a=ss.reduce((x,l)=>x+l.act,0),p=ss.reduce((x,l)=>x+l.p,0);
+if(ss.length>=3&&a>=45&&p>0)return{r:p/a*60,src:'実績'};if(m.rate>0)return{r:m.rate,src:'目安'};return null}
+function hoursFor(m,amt){const r=rateOf(m);return r?amt/r.r:null}
+function save(){const n=$('name').value.trim();if(!n)return toast('教材名を入れてください');
+let t=+$('total').value||0,d=Math.round(+$('days').value)||0,pd=+$('perday').value||0,open=false;
+if(t&&d){}else if(t&&pd){d=Math.ceil(t/pd)}else if(pd){d=365;t=pd*365;open=true}else return toast('量と日数、または1日の量を入れてください');
+if(!S)S={mats:[],cur:0,log:[],conds:CONDS.slice(),notes:[],notif:{on:false,from:8,to:22}};
+const id=Date.now();S.mats.push({id,n,sub:$('sub').value.trim()||'未分類',unit:$('unit').value.trim()||'ページ',t,d,s:today(),open,rate:+$('rate').value||0});S.cur=id;ADD=false;
+['name','total','days','perday','rate'].forEach(i=>$(i).value='');persist();render()}
+function addMat(){ADD=true;render()}
+function cancelAdd(){ADD=false;render()}
+function setMat(id){S.cur=id;persist();render()}
+function delMat(){if(!confirm('この教材と記録を削除しますか?'))return;const id=S.cur,first=S.mats[0].id;S.log=S.log.filter(l=>(l.m||first)!==id);S.mats=S.mats.filter(x=>x.id!==id);
+if(!S.mats.length){S=null;localStorage.removeItem(K);render();return}S.cur=S.mats[0].id;persist();render()}
+function reset(){if(confirm('すべて消しますか?')){localStorage.removeItem(K);S=null;render()}}
+function setRate(){const m=M(),v=prompt('1時間で進む量の目安('+m.unit+'/時間)',m.rate||'');if(v===null)return;m.rate=+v||0;persist();render()}
+function dlt(){const m=M(),s=stateOf(m);return s.dl/s.pd}
+const fm=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(1);
+function add(p){const m=M(),b0=dlt();p=Math.round(p*100)/100;if(p<0&&done()+p<0)p=-done();if(!p)return;
+S.log.push({p,m:S.cur,c:$('cond')&&$('cond').value||CONDS[0],day:today(),ts:Date.now()});persist();render();toast((p>0?'+':'−')+fmtN(Math.abs(p))+m.unit+' · 進み '+fm(b0)+' → '+fm(dlt())+'日')}
+function addAmt(sg){const v=+$('amt').value;if(!v)return toast('数を入力してください');add(sg*Math.abs(v));$('amt').value=''}
+function undo(){S.log.pop();persist();render();toast('取り消しました')}
+function nthMon(y,m,n){const f=new Date(Date.UTC(y,m-1,1)).getUTCDay();return 1+((8-f)%7)+(n-1)*7}
+function holidays(y){const H={},a=(m,d,n)=>H[m+'-'+d]=n;
+const sp=Math.floor(20.8431+0.242194*(y-1980)-Math.floor((y-1980)/4)),au=Math.floor(23.2488+0.242194*(y-1980)-Math.floor((y-1980)/4));
+a(1,1,'元日');a(1,nthMon(y,1,2),'成人の日');a(2,11,'建国記念の日');a(2,23,'天皇誕生日');a(3,sp,'春分の日');a(4,29,'昭和の日');a(5,3,'憲法記念日');a(5,4,'みどりの日');a(5,5,'こどもの日');
+a(7,nthMon(y,7,3),'海の日');a(8,11,'山の日');a(9,nthMon(y,9,3),'敬老の日');a(9,au,'秋分の日');a(10,nthMon(y,10,2),'スポーツの日');a(11,3,'文化の日');a(11,23,'勤労感謝の日');
+Object.keys(H).forEach(k=>{const [m,d]=k.split('-').map(Number);if(new Date(Date.UTC(y,m-1,d)).getUTCDay()===0){let t=new Date(Date.UTC(y,m-1,d+1));while(H[(t.getUTCMonth()+1)+'-'+t.getUTCDate()])t=new Date(+t+day);H[(t.getUTCMonth()+1)+'-'+t.getUTCDate()]='振替休日'}});
+for(let m=1;m<=12;m++)for(let d=1;d<=31;d++){const t=new Date(Date.UTC(y,m-1,d));if(t.getUTCMonth()!==m-1)continue;const w=t.getUTCDay(),k=m+'-'+d;
+if(!H[k]&&w!==0){const p=new Date(+t-day),n=new Date(+t+day);if(H[(p.getUTCMonth()+1)+'-'+p.getUTCDate()]&&H[(n.getUTCMonth()+1)+'-'+n.getUTCDate()])H[k]='国民の休日'}}
+return H}
+const HC={};
+function info(dn){const t=new Date(dn*day),y=t.getUTCFullYear();HC[y]=HC[y]||holidays(y);const hol=HC[y][(t.getUTCMonth()+1)+'-'+t.getUTCDate()],w=t.getUTCDay();
+return{date:(t.getUTCMonth()+1)+'/'+t.getUTCDate(),dd:t.getUTCDate(),w,W:'日月火水木金土'[w],hol:hol||'',kind:(hol||w===0||w===6)?'休日':'平日'}}
+const chip=dn=>{const i=info(dn);return i.date+'('+i.W+')'+(i.hol?' '+i.hol:'')+' ['+i.kind+']'};
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,sd=a=>{const u=mean(a);return Math.sqrt(a.reduce((x,y)=>x+(y-u)*(y-u),0)/Math.max(1,a.length-1))};
+function condNow(){const h=new Date().getHours();return h<9?'朝':h<12?'昼前':h<17?'昼後':'夜'}
+
+const PAL=['#6ea8ff','#a78bfa','#4ade80','#fbbf24','#f472b6','#2dd4bf','#fb923c','#94a3b8'];
+const fl=()=>S.log.filter(l=>!SUB||matOf(l).sub===SUB);
+const val=l=>MODE==='pct'?l.p/pdOf(matOf(l))*100:l.p;
+function ulab(){if(MODE==='pct')return'%';const u=[...new Set(S.mats.filter(m=>!SUB||m.sub===SUB).map(m=>m.unit))];return u.length===1?u[0]:''}
+function bars(items,H,col){H=H||110;const W=320,n=items.length,gw=W/n,bw=Math.min(28,gw*.66),mx=Math.max(1e-9,...items.map(i=>i.v));
+let s='<svg viewBox="0 0 '+W+' '+(H+38)+'"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ea8ff"/><stop offset="1" stop-color="#6ea8ff" stop-opacity=".3"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#a78bfa" stop-opacity=".3"/></linearGradient></defs>';
+[0,.5,1].forEach(f=>{const y=H+8-f*H;s+='<line x1="0" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="rgba(255,255,255,'+(f?'.05':'.12')+')"/>'});
+items.forEach((it,i)=>{const h=it.v/mx*H,x=i*gw+(gw-bw)/2,y=H+8-h;
+s+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(h,it.v>0?2:0)+'" rx="6" fill="url(#'+(it.k?'g2':'g1')+')"/>';
+if(it.v>0)s+='<text x="'+(x+bw/2)+'" y="'+(y-4)+'" fill="#d6dbea" font-size="10" text-anchor="middle">'+(it.v>=100?Math.round(it.v):Math.round(it.v*10)/10)+'</text>';
+s+='<text x="'+(x+bw/2)+'" y="'+(H+23)+'" fill="'+(it.k?'#a78bfa':'#98a0b5')+'" font-size="10.5" text-anchor="middle">'+esc(it.l)+'</text>';
+if(it.l2)s+='<text x="'+(x+bw/2)+'" y="'+(H+35)+'" fill="#778" font-size="9" text-anchor="middle">'+esc(it.l2)+'</text>'});
+return s+'</svg>'}
+function trend(vals){const W=320,H=120,px=4,n=vals.length,mx=Math.max(1e-9,...vals),X=i=>px+i/(n-1)*(W-2*px),Y=v=>H-8-v/mx*(H-22);
+const ma=vals.map((_,i)=>{const a=vals.slice(Math.max(0,i-6),i+1);return mean(a)});
+const d=vals.map((v,i)=>(i?'L':'M')+X(i)+','+Y(v)).join(' '),d2=ma.map((v,i)=>(i?'L':'M')+X(i)+','+Y(v)).join(' ');
+return '<svg viewBox="0 0 '+W+' '+(H+16)+'"><defs><linearGradient id="ta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ea8ff" stop-opacity=".35"/><stop offset="1" stop-color="#6ea8ff" stop-opacity="0"/></linearGradient></defs>'+
+[0,.5,1].map(f=>'<line x1="0" x2="'+W+'" y1="'+(H-8-f*(H-22))+'" y2="'+(H-8-f*(H-22))+'" stroke="rgba(255,255,255,.06)"/>').join('')+
+'<path d="'+d+' L'+X(n-1)+','+Y(0)+' L'+X(0)+','+Y(0)+'Z" fill="url(#ta)"/><path d="'+d+'" fill="none" stroke="#6ea8ff" stroke-width="1.8" stroke-linejoin="round"/><path d="'+d2+'" fill="none" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'+
+'<text x="0" y="'+(H+10)+'" fill="#778" font-size="9">28日前</text><text x="'+W+'" y="'+(H+10)+'" fill="#778" font-size="9" text-anchor="end">今日</text></svg>'}
+function heat(byDay){const cs=22,gap=4,L=18,W=L+12*(cs+gap),t=today(),w=(info(t).w+6)%7,start=t-w-77;let mx=Math.max(1e-9,...Object.values(byDay));
+let s='<svg viewBox="0 0 '+W+' '+(7*(cs+gap)+14)+'">';
+['月','火','水','木','金','土','日'].forEach((x,r)=>s+='<text x="0" y="'+(r*(cs+gap)+cs*.72)+'" font-size="9.5" fill="'+(r>4?'#a78bfa':'#778')+'">'+x+'</text>');
+for(let c=0;c<12;c++)for(let r=0;r<7;r++){const d=start+c*7+r,v=byDay[d]||0,fut=d>t,i=info(d);
+const a=v>0?.28+.72*Math.min(1,v/mx):0;
+s+='<rect x="'+(L+c*(cs+gap))+'" y="'+(r*(cs+gap))+'" width="'+cs+'" height="'+cs+'" rx="6" fill="'+(v>0?'rgba(110,168,255,'+a+')':'rgba(255,255,255,'+(fut?.015:.05)+')')+'"'+(d===t?' stroke="#fbbf24" stroke-width="1.6"':(i.hol?' stroke="#a78bfa" stroke-opacity=".7"':''))+'/>'}
+return s+'</svg>'}
+function donut(items){const tot=items.reduce((a,i)=>a+i.v,0);if(!tot)return'<p class="sm">データがありません。</p>';const C=2*Math.PI*40;let off=0,s='<svg viewBox="0 0 120 120" style="width:150px;margin:auto"><circle cx="60" cy="60" r="40" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="16"/>';
+items.forEach((it,i)=>{const f=it.v/tot;s+='<circle cx="60" cy="60" r="40" fill="none" stroke="'+PAL[i%PAL.length]+'" stroke-width="16" stroke-dasharray="'+(f*C-1.5)+' '+(C-f*C+1.5)+'" stroke-dashoffset="'+(-off*C)+'" transform="rotate(-90 60 60)"/>';off+=f});
+s+='<text x="60" y="64" text-anchor="middle" fill="#eef1f7" font-size="13" font-weight="700">'+items.length+'教科</text></svg><div class="lg">'+items.map((it,i)=>'<span><i style="background:'+PAL[i%PAL.length]+'"></i>'+esc(it.l)+' '+Math.round(it.v/tot*100)+'%</span>').join('')+'</div>';return s}
+function ring(pa,pp,lab,sub){const C=2*Math.PI*52,C2=2*Math.PI*42;
+return '<defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ea8ff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="8"/><circle cx="60" cy="60" r="52" fill="none" stroke="url(#rg)" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+C*(1-Math.min(1,Math.max(0,pa)))+'" transform="rotate(-90 60 60)"/>'+
+(pp==null?'':'<circle cx="60" cy="60" r="42" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="4"/><circle cx="60" cy="60" r="42" fill="none" stroke="#6b7390" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+C2+'" stroke-dashoffset="'+C2*(1-Math.min(1,pp))+'" transform="rotate(-90 60 60)"/>')+
+'<text x="60" y="64" text-anchor="middle" fill="#eef1f7" font-size="22" font-weight="700">'+lab+'</text><text x="60" y="80" text-anchor="middle" fill="#98a0b5" font-size="8.5">'+sub+'</text>'}
+function cum(){const m=M(),W=320,H=130,px=28,py=10,D=m.d,len=Math.max(D,today()-m.s+1),mx=Math.max(m.open?pdOf(m)*len:m.t,done(m)),X=i=>px+i/len*(W-px-8),Y=v=>H-py-v/mx*(H-2*py);
+const byDay={};logs().forEach(l=>byDay[l.day]=(byDay[l.day]||0)+l.p);let c=0,pts=[];for(let i=0;i<today()-m.s+1;i++){c+=byDay[m.s+i]||0;pts.push([X(i+1),Y(c)])}
+let s='<svg viewBox="0 0 '+W+' '+H+'"><defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ea8ff" stop-opacity=".35"/><stop offset="1" stop-color="#6ea8ff" stop-opacity="0"/></linearGradient></defs>';
+[0,.5,1].forEach(f=>{const v=mx*f;s+='<line x1="'+px+'" x2="'+W+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="rgba(255,255,255,.06)"/><text x="0" y="'+(Y(v)+3)+'" fill="#778" font-size="9">'+fmtN(v)+'</text>'});
+s+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(len)+'" y2="'+Y(pdOf(m)*len)+'" stroke="#666" stroke-dasharray="4 4"/>';
+if(pts.length){const d='M'+X(0)+','+Y(0)+' '+pts.map(p=>'L'+p[0]+','+p[1]).join(' ');s+='<path d="'+d+' L'+pts[pts.length-1][0]+','+Y(0)+' L'+X(0)+','+Y(0)+'Z" fill="url(#ar)"/><path d="'+d+'" fill="none" stroke="#6ea8ff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="'+pts[pts.length-1][0]+'" cy="'+pts[pts.length-1][1]+'" r="4" fill="#6ea8ff"/>'}
+return s+'</svg>'}
+function insights(){const m=M(),out=[],ss=S.log.filter(l=>mof(l)===m.id&&l.sess),st=stateOf(m),d0=st.dl/st.pd,u=m.unit;
+const last=logs().length?Math.max(...logs().map(l=>l.day)):-1;
+if(!m.open&&d0<-1)out.push({t:'遅れが1日分を超えています('+fm(d0)+'日)。今日のノルマは '+fmtN(st.target)+u+'。無理なら目標日を延ばして引き直すのが続けやすいです。',a:'遅れたら目標日を延ばして再設定する'});
+if(last>=0&&today()-last>=2)out.push({t:(today()-last)+'日記録がありません。今日は最小ノルマだけで再開しましょう。',a:'止まった日は最小ノルマだけやる'});
+if(ss.length<10)out.push({t:'比較に使える封印は '+ss.length+'回。あと '+(10-ss.length)+'回で時間帯の比較が始まります。「封印」タブの自動割り当てが使えます。'});
+const gs=S.conds.map(c=>({c,a:ss.filter(l=>l.c===c).map(l=>l.p)})).filter(g=>g.a.length>=5);
+if(gs.length>=2){gs.sort((x,y)=>mean(y.a)-mean(x.a));const b=gs[0],w=gs[gs.length-1],df=mean(b.a)-mean(w.a),se=Math.sqrt(sd(b.a)**2/b.a.length+sd(w.a)**2/w.a.length);
+if(se>0&&df>2*se)out.push({t:b.c+'の封印は'+w.c+'より1回あたり '+fmtN(df)+u+'多い(差あり目安)。次の1週間は'+b.c+'に寄せてみましょう。',a:'封印は'+b.c+'に寄せる'});else out.push({t:'時間帯の差は、いまのデータではまだはっきりしません。自動割り当てで交互に続けましょう。'})}
+const lv=ss.filter(l=>(l.leaves||0)>0).map(l=>l.p),nl=ss.filter(l=>!(l.leaves||0)).map(l=>l.p);
+if(lv.length>=3&&nl.length>=3&&mean(nl)-mean(lv)>0)out.push({t:'離脱があった回は平均 '+fmtN(mean(nl)-mean(lv))+u+'少なめ。封印前にスマホを別室へ置く案を試せます。',a:'封印前にスマホを別室へ置く'});
+const byDay={};logs().forEach(l=>{byDay[l.day]=(byDay[l.day]||0)+l.p});const wd={};Object.keys(byDay).forEach(d=>{const w=info(+d).w;(wd[w]=wd[w]||[]).push(byDay[d])});
+const ws=Object.keys(wd).filter(w=>wd[w].length>=2).map(w=>[w,mean(wd[w])]).sort((x,y)=>x[1]-y[1]);
+if(ws.length>=3&&ws[0][1]<ws[ws.length-1][1]*0.6){const w='日月火水木金土'[ws[0][0]];out.push({t:w+'曜日は1日平均 '+fmtN(ws[0][1])+u+'と低め。この曜日のノルマを軽くするか、前日に先取りしましょう。',a:w+'曜日のノルマを軽くする'})}
+const tg={};(S.notes||[]).filter(n=>n.type==='regret'&&n.tag).forEach(n=>tg[n.tag]=(tg[n.tag]||0)+1);const top=Object.keys(tg).sort((x,y)=>tg[y]-tg[x])[0];
+const MP={'集中':'封印を短くして回数を増やす','時間帯':'勉強する時間帯を1つだけ変えて1週間試す','量':'1日のノルマを10%下げる','暗記':'暗記は読み返さず、見ないで思い出す練習に変える','計画':'計画を週1回だけ引き直す'};
+if(top&&tg[top]>=2&&MP[top])out.push({t:'悔しさのタグは「'+top+'」が最多('+tg[top]+'件)。案: '+MP[top]+'。',a:MP[top]});
+if(!out.length)out.push({t:'いまは順調です。このまま続けて、データをためましょう。'});INS=out;return out}
+function setFocus(i){S.focus=INS[i].a;persist();render();toast('今週の1つに設定しました')}
+function clearFocus(){S.focus='';persist();render()}
+function toggleMode(){MODE=MODE==='pct'?'raw':'pct';render()}
+function setSub(s){SUB=s;render()}
+function setSubI(i){SUB=window.subs_[i]||'';render()}
+function addNote(){const t=$('ntext').value.trim();if(!t)return;const st=stateOf(M());S.notes.push({ts:Date.now(),day:today(),m:S.cur,type:$('ntype').value,tag:$('ntag').value,text:t,gap:+(st.dl/st.pd).toFixed(1)});$('ntext').value='';persist();render()}
+function delNote(i){S.notes.splice(i,1);persist();render()}
+function notesView(){const f=$('nfilter').value,ns=S.notes.map((n,i)=>({...n,i})).filter(n=>!f||n.type===f).reverse();
+$('notes').innerHTML=ns.slice(0,40).map(n=>'<div class="note">'+(n.type==='idea'?'💡':'😤')+' '+esc(n.text)+'<br><span class="sm">'+chip(n.day)+(n.tag?' #'+esc(n.tag):'')+' · 進み '+(n.gap>=0?'+':'')+n.gap+'日 · <a href="#" onclick="delNote('+n.i+');return false">削除</a></span></div>').join('')||'<p class="sm">まだありません。</p>'}
+function stat(){
+const subs=[...new Set(S.mats.map(m=>m.sub))];if(SUB&&!subs.includes(SUB))SUB='';
+$('subf').innerHTML='<button class="'+(!SUB?'sel':'gh')+'" onclick="setSub(\'\')">全教科</button>'+subs.map((s,i)=>'<button class="'+(SUB===s?'sel':'gh')+'" data-s="'+i+'" onclick="setSubI('+i+')">'+esc(s)+'</button>').join('');window.subs_=subs;
+$('modeb').textContent=MODE==='pct'?'表示: 達成率(ノルマ比)  ▸ 実数に切替':'表示: 実数  ▸ 達成率に切替';
+const L=fl(),ss=L.filter(l=>l.sess),ul=ulab(),byDay={};L.forEach(l=>byDay[l.day]=(byDay[l.day]||0)+val(l));
+const t=today(),v=d=>Math.max(0,byDay[d]||0);
+const last7=[0,1,2,3,4,5,6].map(i=>v(t-i)),tot7=last7.reduce((a,b)=>a+b,0);let st=0;for(let d=v(t)>0?t:t-1;v(d)>0;d--)st++;
+const hrs=ss.reduce((a,l)=>a+(l.act||0),0)/60;
+$('kpi').innerHTML='<div><b>'+fmtN(tot7)+ul+'</b><span>直近7日の合計</span></div><div><b>'+fmtN(tot7/7)+ul+'</b><span>1日平均</span></div><div><b>'+st+'日</b><span>連続で記録</span></div><div><b>'+fmtN(hrs)+'時間</b><span>封印の累計時間</span></div>'+(MODE==='raw'&&!ul?'<p class="sm" style="grid-column:1/3;margin:0">単位が混ざっているため、実数の合計は目安です。達成率表示がおすすめです。</p>':'');
+$('ctr').innerHTML=trend(Array.from({length:28},(_,i)=>v(t-27+i)));
+$('heat').innerHTML=heat(byDay);$('hleg').innerHTML=[.15,.4,.7,1].map(a=>'<i style="display:inline-block;width:12px;height:12px;border-radius:4px;margin:0 2px;background:rgba(110,168,255,'+(.28+.72*a)+')"></i>').join('');
+const tm={};ss.forEach(l=>tm[l.day]=(tm[l.day]||0)+(l.act||0)/60);
+$('ctm').innerHTML=ss.length?bars(Array.from({length:14},(_,i)=>{const d=t-13+i,x=info(d);return{l:String(x.dd),l2:x.W,v:tm[d]||0,k:x.kind==='休日'}})):'<p class="sm">封印セッションがまだありません。</p>';
+const sb={};S.log.forEach(l=>{const m=matOf(l);sb[m.sub]=(sb[m.sub]||0)+l.p/pdOf(m)});
+$('don').innerHTML=donut(Object.keys(sb).map(k=>({l:k,v:sb[k]})).sort((a,b)=>b.v-a.v))+'<p class="sm">各教材の1日ノルマを1とした合計で割合を出しています。</p>';
+const wk={};Object.keys(byDay).forEach(d=>{const w=info(+d).w;(wk[w]=wk[w]||[]).push(v(+d))});
+$('cwd').innerHTML=bars([1,2,3,4,5,6,0].map(w=>({l:'日月火水木金土'[w],v:wk[w]?mean(wk[w]):0,k:w===0||w===6})))+'<p class="sm">記録した日の平均('+(ul||'実数')+')</p>';
+$('cband').innerHTML=ss.length?bars(S.conds.map(c=>{const a=ss.filter(l=>l.c===c).map(val);return{l:c,v:a.length?mean(a):0,l2:a.length?a.length+'回':''}})):'<p class="sm">封印セッションがまだありません。</p>';
+$('cfoc').innerHTML=ss.some(l=>l.f)?bars([1,2,3].map(f=>{const a=ss.filter(l=>l.f===f).map(val);return{l:['低','普通','高'][f-1],v:a.length?mean(a):0,l2:a.length?a.length+'回':''}})):'<p class="sm">集中度の入力がまだありません。</p>';
+const rg={};S.notes.filter(n=>n.type==='regret').forEach(n=>{const w=info(n.day).w;rg[w]=(rg[w]||0)+1});
+$('crg').innerHTML=Object.keys(rg).length?bars([1,2,3,4,5,6,0].map(w=>({l:'日月火水木金土'[w],v:rg[w]||0,k:w===0||w===6})),70):'<p class="sm">まだ記録がありません。</p>';
+const kd={};Object.keys(byDay).forEach(d=>{const k=info(+d).kind;(kd[k]=kd[k]||[]).push(v(+d))});
+$('kind').innerHTML='<table><tr><th>区分</th><th>日数</th><th>1日平均</th></tr>'+['平日','休日'].map(k=>'<tr><td>'+k+(k==='休日'?'(祝日含む)':'')+'</td><td>'+(kd[k]?kd[k].length:0)+'</td><td>'+(kd[k]?fmtN(mean(kd[k]))+ul:'-')+'</td></tr>').join('')+'</table><p class="sm">データが少ないうちの差は偶然の可能性が高いです。</p>';
+$('ins').innerHTML=insights().map((x,i)=>'<div class="note">'+esc(x.t)+(x.a?'<br><button class="gh" style="min-height:40px;padding:6px 14px;font-size:13px" onclick="setFocus('+i+')">これを今週の1つにする</button>':'')+'</div>').join('');
+const m=M(),pd=pdOf(m);let p7=0,n7=0,lv=0;logs().forEach(l=>{if(l.day>t-7){p7+=l.p;if(l.sess){n7++;lv+=l.leaves||0}}});
+const nt=S.notes.filter(x=>x.day>t-7);
+$('wk').innerHTML='<table><tr><td>'+esc(m.n)+'</td><td>'+fmtN(p7)+' / 計画 '+fmtN(pd*7)+m.unit+'</td></tr><tr><td>封印</td><td>'+n7+'回(離脱 '+lv+')</td></tr><tr><td>アイデア / 悔しさ</td><td>'+nt.filter(x=>x.type==='idea').length+' / '+nt.filter(x=>x.type==='regret').length+'</td></tr></table>'+(S.focus?'<p class="sm">今週の1つ: <b>'+esc(S.focus)+'</b></p>':'<p class="sm">上の「次の一手」から、今週変える1つを選べます。</p>')}
+
+function go(t){TAB=t;ENTER=true;render();ENTER=false;window.scrollTo(0,0)}
+let ENTER=false;
+function render(){
+$('hdate').textContent=chip(today());
+const has=!!S;$('nav').style.display=has?'flex':'none';
+document.querySelectorAll('.tab').forEach(e=>e.classList.remove('on'));
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===TAB));
+if(!has||ADD){$('t-setup').classList.add('on');$('cancelAdd').style.display=has?'block':'none';
+$('subs').innerHTML=has?[...new Set(S.mats.map(m=>m.sub))].map(s=>'<option>'+esc(s)+'</option>').join(''):'';return}
+$('t-'+TAB).classList.add('on');
+const m=M();
+if(TAB==='home'){const s=stateOf(m),u=m.unit,ok=s.dl>=0;
+$('mats').innerHTML=S.mats.map(x=>'<button class="'+(x.id===S.cur?'sel':'gh')+'" onclick="setMat('+x.id+')">'+esc(x.n)+'</button>').join('')+'<button class="gh" onclick="addMat()">＋ 追加</button>';
+if(m.open)$('ring').innerHTML=ring(s.target?s.td/s.target:0,null,Math.round((s.target?s.td/s.target:0)*100)+'%','今日の達成');else $('ring').innerHTML=ring(s.dn/m.t,s.exp/m.t,Math.round(s.dn/m.t*100)+'%','計画 '+Math.round(s.exp/m.t*100)+'%');
+$('pill').className='pill '+(ok?'ok':'wn');$('pill').textContent=ok?'先行中':'遅れ';
+$('delta').className='big '+(ok?'ok':'wn');$('delta').textContent=fm(s.dl/s.pd)+'日分';
+$('mname').textContent=m.sub+' · '+m.n+' · '+fmtN(s.dn)+(m.open?'':'/'+fmtN(m.t))+u;
+const f=!m.open&&s.dn>0?new Date(Date.now()+Math.ceil(s.rem/(s.dn/s.el))*day).toLocaleDateString('ja-JP'):'';
+$('detail').innerHTML=(ok?'計画より '+fmtN(s.dl)+u+' 先行。余裕は復習か休みに。':'計画より '+fmtN(-s.dl)+u+' 遅れ。1日あと+'+fmtN(Math.max(0,s.rem/s.left-s.pd))+u+'で追いつけます。')+(f?'<br>いまのペースの完了予定 '+f:'');
+const rt=rateOf(m),pc=s.target?Math.min(100,s.td/s.target*100):100;let h='<div class="bar"><i style="width:'+pc+'%"></i></div><b>'+fmtN(s.td)+' / '+fmtN(s.target)+u+'</b> <span class="sm">'+(s.todayRem>0?'あと '+fmtN(s.todayRem)+u:'今日の分は完了')+'</span>';
+if(rt){const hh=s.todayRem/rt.r;h+='<p class="sm" style="margin:8px 0 0">'+(s.todayRem>0?'今日あと約 <b>'+hh.toFixed(1)+'時間</b>':'')+(rt.src==='単位'?'':'('+rt.src+': '+fmtN(rt.r)+u+'/時間)')+(m.open?'':'<br>全体の残り約 '+(s.rem/rt.r).toFixed(1)+'時間 → 残り'+s.left+'日で1日 '+(s.rem/rt.r/s.left).toFixed(1)+'時間')+'</p>'}else h+='<p class="sm" style="margin:8px 0 0">「設定」タブで1時間の目安を入れると、必要な時間を逆算できます。封印の記録が3回たまると自動で計算されます。</p>';
+if(S.mats.length>1)h+='<table style="margin-top:8px">'+S.mats.map(x=>{const q=stateOf(x);return'<tr><td>'+esc(x.sub)+' · '+esc(x.n)+'</td><td>'+fmtN(q.td)+'/'+fmtN(q.target)+x.unit+'</td></tr>'}).join('')+'</table>';
+$('today').innerHTML=h;
+const stp=u==='時間'?[0.5,1,2]:u==='分'?[10,30,60]:[1,5,10];
+$('qp').innerHTML=stp.map(x=>'<button onclick="add('+x+')">+'+x+'</button>').join('');$('qm').innerHTML=stp.map(x=>'<button class="m" onclick="add(-'+x+')">−'+x+'</button>').join('');
+$('cum').innerHTML=cum();const ins=insights();
+$('next1').innerHTML=(S.focus?'<p style="margin:0 0 8px">今週の1つ: <b>'+esc(S.focus)+'</b> <a href="#" class="sm" onclick="clearFocus();return false">外す</a></p>':'')+'<p class="sm" style="margin:0">'+esc(ins[0].t)+'</p>'}
+if(TAB==='seal'){const pc=$('cond').value,ps=$('smat').value;
+$('smat').innerHTML=S.mats.map(x=>'<option value="'+x.id+'">'+esc(x.sub)+' · '+esc(x.n)+'</option>').join('');$('smat').value=(!ENTER&&ps)?ps:S.cur;
+$('cond').innerHTML=S.conds.map(c=>'<option>'+c+'</option>').join('');$('cond').value=(!ENTER&&pc)?pc:(S.alt?S.conds[today()%S.conds.length]:condNow());
+$('hrs').innerHTML=[0.5,1,1.5,2,3].map(x=>'<button data-h="'+x+'" class="'+(x===HRS?'sel':'')+'" onclick="setHrs('+x+')">'+x+'h</button>').join('');
+let tot=0,miss=false;S.mats.forEach(x=>{const q=stateOf(x),hh=hoursFor(x,q.todayRem);if(q.todayRem>0){if(hh==null)miss=true;else tot+=hh}});
+$('need').textContent='今日の残りを終えるには約 '+tot.toFixed(1)+'時間'+(miss?'(目安未設定の教材は含まれません)':'')+'。';
+$('altb').textContent=S.alt?'自動割り当て: オン(タップでオフ)':'自動割り当て: オフ(タップでオン)';
+$('alttx').textContent=S.alt?'今日の時間帯は「'+S.conds[today()%S.conds.length]+'」です。日ごとに4つの時間帯が順番に選ばれます。':'オンにすると、日ごとに朝・昼前・昼後・夜が順番に選ばれ、比較しやすくなります。オフのときは現在時刻から自動で選びます。';
+$('exp').innerHTML=expView()}
+if(TAB==='note')notesView();
+if(TAB==='stat')stat();
+if(TAB==='data')dataView()}
+function expView(){const ss=S.log.filter(l=>l.sess);if(!ss.length)return'<p class="sm">封印セッションがまだありません。</p>';
+return'<table><tr><th>時間帯</th><th>回</th><th>量/回</th><th>集中</th><th>離脱</th></tr>'+S.conds.map(c=>{const a=ss.filter(l=>l.c===c);if(!a.length)return'<tr><td>'+c+'</td><td>0</td><td>-</td><td>-</td><td>-</td></tr>';const fs=a.filter(l=>l.f);
+return'<tr><td>'+c+'</td><td>'+a.length+'</td><td>'+fmtN(mean(a.map(l=>val(l))))+ulab()+'</td><td>'+(fs.length?mean(fs.map(l=>l.f)).toFixed(1):'-')+'</td><td>'+mean(a.map(l=>l.leaves||0)).toFixed(1)+'</td></tr>'}).join('')+'</table><p class="sm">量/回は達成率(ノルマ比)です。各時間帯5回以上で判断しましょう。</p>'}
+function toggleAlt(){S.alt=!S.alt;persist();ENTER=true;render();ENTER=false}
+function setHrs(h,fromInput){if(!(h>0))return;HRS=h;if(!fromInput)$('hcustom').value='';document.querySelectorAll('#hrs button').forEach(b=>b.classList.toggle('sel',+b.dataset.h===h))}
+function dataView(){$('hist').innerHTML=S.log.filter(l=>l.sess).slice(-8).reverse().map(l=>{const m=matOf(l);return'<div class="note">'+chip(l.day)+' · '+esc(l.c)+' · '+esc(m.n)+' '+fmtN(l.p)+m.unit+(l.act?' · '+(l.act/60).toFixed(1)+'h':'')+(l.f?' · 集中'+l.f:'')+(l.place?' · '+esc(l.place):'')+(l.memo?'<br><span class="sm">'+esc(l.memo)+'</span>':'')+'</div>'}).join('')||'<p class="sm">まだありません。</p>';
+const hs=(sel,v)=>{let o='';for(let i=0;i<24;i++)o+='<option value="'+i+'"'+(i===v?' selected':'')+'>'+i+'時</option>';sel.innerHTML=o};
+if(!$('nfrom').options.length){hs($('nfrom'),S.notif.from);hs($('nto'),S.notif.to);$('nfrom').onchange=$('nto').onchange=()=>{S.notif.from=+$('nfrom').value;S.notif.to=+$('nto').value;persist()}}
+const perm=('Notification' in window)?Notification.permission:'非対応';
+$('ntx').textContent='状態: '+(S.notif.on?'オン':'オフ')+'(ブラウザの許可: '+perm+')。'+S.notif.from+'時〜'+S.notif.to+'時の毎正時に、今日の未完了タスクを知らせます。';
+const m=M(),r=rateOf(m);$('ratetx').textContent=m.n+': '+(r?fmtN(r.r)+m.unit+'/時間('+r.src+')':'未設定')}
+function rate(k,v){R[k]=v;document.querySelectorAll('.rb[data-k="'+k+'"]').forEach(b=>b.classList.toggle('sel',+b.dataset.v===v))}
+function seal(){const id=+$('smat').value,m=S.mats.find(x=>x.id===id)||M(),min=Math.round(HRS*60);cur={m:m.id,c:$('cond').value,plan:min,start:Date.now(),end:Date.now()+min*60000};leaves=0;R={};
+$('seal').style.display='block';try{navigator.wakeLock.request('screen').then(x=>wl=x).catch(()=>{})}catch(e){}tick();clearInterval(T);T=setInterval(tick,1000)}
+function tick(){if(!cur)return;const r=Math.max(0,cur.end-Date.now()),h=Math.floor(r/3600000),mi=Math.floor(r%3600000/60000),s=Math.floor(r%60000/1000);
+$('left').textContent=(h?h+':':'')+String(mi).padStart(2,'0')+':'+String(s).padStart(2,'0');$('msg').textContent='紙に集中 · 離脱 '+leaves+'回';if(r<=0)endSeal()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&cur&&$('seal').style.display==='block')leaves++;if(!document.hidden)checkNotify(true)});
+function endSeal(){clearInterval(T);$('seal').style.display='none';try{if(wl)wl.release()}catch(e){}if(!cur)return;const m=S.mats.find(x=>x.id===cur.m)||M(),act=(Date.now()-cur.start)/60000;
+$('pgl').textContent='進んだ量('+m.unit+')';$('pg').value=m.unit==='分'?Math.round(act):m.unit==='時間'?(Math.round(act/6)/10):0;$('memo').value='';$('place').value='';document.querySelectorAll('.rb').forEach(b=>b.classList.remove('sel'));$('after').style.display='block'}
+function commit(){if(!cur){$('after').style.display='none';return}const d=new Date(cur.start);
+S.log.push({p:Math.max(0,+$('pg').value||0),m:cur.m,c:cur.c,day:today(),sess:1,leaves,plan:cur.plan,act:Math.round((Date.now()-cur.start)/60000),hr:d.getHours(),wd:d.getDay(),f:R.f||0,df:R.d||0,place:$('place').value,memo:$('memo').value,ts:cur.start});
+persist();cur=null;$('after').style.display='none';render();toast('保存しました')}
+function undone(){return S.mats.map(m=>{const q=stateOf(m),h=hoursFor(m,q.todayRem);return{m,rem:q.todayRem,h}}).filter(x=>x.rem>0)}
+function notifyNow(force){if(!S)return;const u=undone();if(!u.length){if(force)toast('今日のタスクはすべて完了です');return}
+const body=u.map(x=>x.m.n+' あと'+fmtN(x.rem)+x.m.unit+(x.h?'(約'+x.h.toFixed(1)+'時間)':'')).join(' / ');toast('未完了: '+body);
+if('Notification' in window&&Notification.permission==='granted'){try{if(SW)SW.showNotification('今日の未完了タスク',{body});else new Notification('今日の未完了タスク',{body})}catch(e){}}}
+function inWin(h){return h>=S.notif.from&&h<=S.notif.to}
+function checkNotify(vis){if(!S||!S.notif.on)return;const d=new Date(),key=d.toDateString()+d.getHours();
+if(!inWin(d.getHours())||S.lastN===key)return;if(!vis&&d.getMinutes()!==0)return;S.lastN=key;persist();notifyNow()}
+function enableNotif(){if(!('Notification' in window)){S.notif.on=true;persist();toast('このブラウザは通知非対応です。画面内のお知らせだけ出ます');render();return}
+Notification.requestPermission().then(p=>{S.notif.on=true;persist();render();toast(p==='granted'?'通知をオンにしました':'許可されなかったため画面内のお知らせのみです')})}
+function offNotif(){S.notif.on=false;persist();render()}
+function exportICS(){const pad=n=>String(n).padStart(2,'0'),t=new Date(),ds=t.getFullYear()+pad(t.getMonth()+1)+pad(t.getDate());let o='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//okure-susumi//JP\r\nCALSCALE:GREGORIAN\r\n';
+for(let h=S.notif.from;h<=S.notif.to;h++)o+='BEGIN:VEVENT\r\nUID:okure-'+h+'@local\r\nDTSTAMP:'+ds+'T000000Z\r\nDTSTART:'+ds+'T'+pad(h)+'0000\r\nDTEND:'+ds+'T'+pad(h)+'0500\r\nRRULE:FREQ=DAILY\r\nSUMMARY:今日の勉強タスクを確認\r\nBEGIN:VALARM\r\nTRIGGER:PT0S\r\nACTION:DISPLAY\r\nDESCRIPTION:今日の未完了タスクを確認しましょう\r\nEND:VALARM\r\nEND:VEVENT\r\n';
+dl('okure_reminders.ics',o+'END:VCALENDAR\r\n','text/calendar')}
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+function csv(cols,rows){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';return'\ufeff'+cols.join(',')+'\n'+rows.map(x=>cols.map(c=>q(x[c])).join(',')).join('\n')}
+function dx(o){const i=info(o.day),mm=matOf(o);return{...o,mat:mm.n,subject:mm.sub,unit:mm.unit,date:i.date,weekday:i.W,holiday:i.hol,kind:i.kind}}
+function exportCSV(){dl('okure_log.csv',csv(['subject','mat','unit','date','weekday','holiday','kind','ts','day','sess','c','p','plan','act','hr','leaves','f','df','place','memo'],S.log.map(dx)),'text/csv')}
+function exportNotes(){dl('okure_notes.csv',csv(['date','weekday','holiday','kind','type','tag','text','gap'],S.notes.map(dx)),'text/csv')}
+function exportJSON(){dl('okure_backup.json',JSON.stringify(S),'application/json')}
+function importJSON(e){const r=new FileReader();r.onload=()=>{S=JSON.parse(r.result);migrate();persist();render()};r.readAsText(e.target.files[0])}
+if(location.protocol.indexOf('http')===0&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>navigator.serviceWorker.ready).then(r=>SW=r).catch(()=>{});
+setInterval(()=>checkNotify(false),20000);
+render();
+</script></body></html>
